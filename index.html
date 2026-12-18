@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>The ANGLE 控制室商舖資訊系統</title>
+  <link rel="icon" href="https://www.theangle.com.hk/images/favicon.png" />
+  <style>
+    :root {
+      --bg: #161514;
+      --bg-grad: linear-gradient(180deg, #161514 0%, #1d1b19 55%, #23201d 100%);
+      --surface: #242220;
+      --surface-warm: #2d2a27;
+      --ink: #f5f2ed;
+      --muted: #b3aaa2;
+      --border: #3c3733;
+      --taupe: #918479;
+      --taupe-soft: #5c534c;
+      --navy: #bd9559;
+      --gold: #bd9559;
+      --gold-soft: rgba(189, 149, 89, 0.16);
+      --coral: #ff7475;
+      --green: #2dd4bf;
+      --green-bg: rgba(13, 148, 136, 0.18);
+      --amber: #e2b878;
+      --amber-bg: rgba(189, 149, 89, 0.2);
+      --blue: #60a5fa;
+      --blue-bg: rgba(37, 99, 235, 0.2);
+      --purple: #f9a8d4;
+      --purple-bg: rgba(255, 116, 117, 0.18);
+      --slate: #b8afa7;
+      --slate-bg: rgba(145, 132, 121, 0.22);
+      --red: #ff7475;
+      --red-bg: rgba(255, 116, 117, 0.18);
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.22);
+      --radius: 14px;
+    }
+
+    body.light-theme {
+      --bg: #f5f3f0;
+      --bg-grad: linear-gradient(180deg, #fafafa 0%, #f1efec 50%, #eae5e5 100%);
+      --surface: #ffffff;
+      --surface-warm: #fafafa;
+      --ink: #262626;
+      --muted: #727272;
+      --border: #eae5e5;
+      --navy: #262626;
+      --gold-soft: #fbf7f1;
+      --green: #0d9488;
+      --green-bg: #e8f7f5;
+      --amber: #bd9559;
+      --amber-bg: #fdf6ea;
+      --blue: #2563eb;
+      --blue-bg: #ebf2ff;
+      --purple: #9b6b6b;
+      --purple-bg: #f7efef;
+      --slate: #918479;
+      --slate-bg: #f1efec;
+      --red-bg: #fff1f1;
+      --shadow: 0 2px 6px rgba(38, 38, 38, 0.04), 0 8px 20px rgba(145, 132, 121, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang HK", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-grad);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Header — Official The ANGLE Charcoal & Taupe + #bd9559 Gold */
+    .topbar {
+      background: linear-gradient(135deg, #1b1918 0%, #262321 60%, #332e2a 100%);
+      color: #fff;
+      padding: 18px 28px;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 22px rgba(0, 0, 0, 0.35);
+    }
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-logo-box {
+      background: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .brand-logo-box img {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
+    .brand-divider {
+      width: 1px;
+      height: 24px;
+      background: #d1d5db;
+    }
+    .brand-title h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .brand-title p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+    }
+    .btn-gold:hover { background: #a18049; transform: translateY(-1px); }
+    .btn-gold:disabled { opacity: 0.6; cursor: wait; transform: none; }
+    .btn-outline-light {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border-color: rgba(255,255,255,0.24);
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.2); }
+    .btn-light {
+      background: var(--surface-warm);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-light:hover { background: var(--border); }
+
+    /* Container */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 22px 24px 48px;
+    }
+
+    /* Toast */
+    .toast {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid;
+    }
+    .toast.show { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .toast.ok { background: var(--green-bg); color: #065f46; border-color: #a7f3d0; }
+    .toast.err { background: var(--red-bg); color: #991b1b; border-color: #fecaca; }
+    .toast.info { background: var(--blue-bg); color: #1e40af; border-color: #bfdbfe; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .kpi-card.active { border: 2px solid var(--gold); background: var(--gold-soft); }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 28px; font-weight: 800; margin-top: 4px; letter-spacing: -0.5px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .kpi-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+
+    /* Charts Row */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 980px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Global Handwritten Board Preview */
+    .global-memo-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .global-memo-content { flex: 1; min-width: 240px; }
+    .global-memo-content h3 { margin: 0 0 4px; font-size: 14px; }
+    .global-memo-text { font-size: 13px; color: #374151; white-space: pre-wrap; }
+    .global-memo-sketch { max-height: 76px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #fff; }
+
+    /* Tabs & Filters */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s;
+      font-family: inherit;
+    }
+    .pill:hover { border-color: var(--gold); }
+    .pill.active {
+      background: var(--gold);
+      color: #161514;
+      border-color: var(--gold);
+    }
+    .search-input {
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13px;
+      min-width: 240px;
+      font-family: inherit;
+    }
+    .search-input:focus { outline: 2px solid var(--gold); border-color: transparent; }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-營業中 { background: var(--green-bg); color: var(--green); }
+    .badge-試業中 { background: var(--amber-bg); color: var(--amber); }
+    .badge-即將開業 { background: var(--blue-bg); color: var(--blue); }
+    .badge-待確認 { background: var(--purple-bg); color: var(--purple); }
+    .badge-空置 { background: var(--slate-bg); color: var(--slate); }
+
+    /* Shop Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .shop-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease;
+    }
+    .shop-card:hover { transform: translateY(-2px); border-color: #cbd5e1; }
+    .shop-media {
+      height: 132px;
+      background: linear-gradient(135deg, var(--surface-warm) 0%, var(--border) 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .shop-media img.thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .shop-logo-float {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      object-fit: contain;
+    }
+    .shop-unit-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(17, 24, 39, 0.85);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      backdrop-filter: blur(4px);
+    }
+    .shop-status-float {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+    .shop-body {
+      padding: 14px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shop-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .shop-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .shop-dates {
+      font-size: 11.5px;
+      color: var(--ink);
+      background: var(--gold-soft);
+      border: 1px solid rgba(189, 149, 89, 0.35);
+      border-radius: 8px;
+      padding: 5px 9px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .date-inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .date-inputs-grid input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      margin-top: 4px;
+      font-family: inherit;
+    }
+    .shop-hours {
+      font-size: 12.5px;
+      color: var(--ink);
+      background: var(--surface-warm);
+      padding: 8px 10px;
+      border-radius: 8px;
+      white-space: pre-line;
+      border: 1px solid var(--border);
+    }
+    .shop-note-box {
+      font-size: 12px;
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid rgba(189, 149, 89, 0.35);
+      padding: 7px 10px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+    }
+    .shop-sketch-preview {
+      max-width: 100%;
+      max-height: 70px;
+      border: 1px dashed #d1d5db;
+      border-radius: 6px;
+      background: #fff;
+      margin-top: 4px;
+    }
+    .shop-footer {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface-warm);
+    }
+
+    /* Table View */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-warm);
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    tr:hover td { background: var(--surface-warm); }
+    .td-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      padding: 22px;
+    }
+    .modal h2 { margin: 0 0 6px; font-size: 18px; }
+    .modal textarea {
+      width: 100%;
+      min-height: 86px;
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .canvas-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 8px;
+    }
+    .color-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #cbd5e1;
+      cursor: pointer;
+    }
+    .color-btn.active { box-shadow: 0 0 0 2px var(--gold); transform: scale(1.1); }
+    canvas#sketchCanvas {
+      width: 100%;
+      height: 220px;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+      background: #fff;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .print-only-header { display: none; }
+
+    /* Print Styles */
+    @media print {
+      body { background: #fff !important; color: #111827 !important; font-size: 10.5pt; --ink: #111827; --muted: #4b5563; --surface: #fff; --surface-warm: #f9fafb; --border: #e5e7eb; }
+      .topbar, .toolbar, .no-print, .modal-backdrop, .toast { display: none !important; }
+      .print-only-header {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #111827;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+      .print-only-header img { height: 34px; }
+      .container { padding: 0; max-width: 100%; }
+      .panel, .kpi-card, .global-memo-bar, .shop-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .table-wrap { box-shadow: none !important; overflow: visible !important; }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; }
+      .kpi-grid { grid-template-columns: repeat(7, 1fr); gap: 8px; }
+      .kpi-val { font-size: 18px; }
+      .charts-grid { grid-template-columns: 1.6fr 1fr; gap: 10px; }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .shop-media { height: 80px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Print-only Header -->
+  <div class="print-only-header">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img id="printMallLogo" src="https://www.theangle.com.hk/images/logo.svg" alt="The ANGLE" />
+      <div>
+        <div style="font-size:16pt;font-weight:800;">The ANGLE 控制室商舖資訊系統 — 巡查報告</div>
+        <div id="printMetaLine" style="font-size:9pt;color:#4b5563;"></div>
+      </div>
+    </div>
+    <img id="printShkpLogo" src="https://www.theangle.com.hk/images/shkp-logo-black.svg" alt="SHKP" />
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo-box">
+          <img src="https://www.theangle.com.hk/images/logo.svg" alt="The ANGLE" onerror="this.style.display='none'" />
+          <div class="brand-divider"></div>
+          <img src="https://www.theangle.com.hk/images/shkp-logo-black.svg" alt="SHKP" style="height:24px;" onerror="this.style.display='none'" />
+        </div>
+        <div class="brand-title">
+          <h1>The ANGLE 控制室商舖資訊系統</h1>
+          <p id="headerSubtitle">載入中...</p>
+          <div id="liveSyncBadge" style="display:inline-block;margin-top:4px;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.12);color:#e2e8f0;">⏳ 正在檢查官網最新資料...</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="btnSync" class="btn btn-gold" onclick="triggerSync()">🔄 一鍵更新官網及同步 Excel</button>
+        <button class="btn btn-outline-light" onclick="openGlobalMemo()">✍️ 巡查手寫備註</button>
+        <button class="btn btn-outline-light" onclick="window.print()">🖨️ 列印 / 匯出 PDF</button>
+        <button id="btnTheme" class="btn btn-outline-light" onclick="toggleTheme()">☀️ 淺色</button>
+        <a id="btnExcelLink" class="btn btn-light" href="#" target="_blank" rel="noopener">📊 開啟 Google Drive Excel</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast">
+      <span id="toastMsg"></span>
+      <button onclick="hideToast()" style="background:none;border:none;cursor:pointer;font-weight:700;">✕</button>
+    </div>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- Global Handwritten Memo Preview -->
+    <section class="global-memo-bar" id="globalMemoBar" style="display:none;">
+      <div class="global-memo-content">
+        <h3>✍️ 巡查手寫備註 / 現場總結</h3>
+        <div class="global-memo-text" id="globalMemoText"></div>
+      </div>
+      <img id="globalMemoSketchImg" class="global-memo-sketch" style="display:none;" alt="手寫備註" />
+      <button class="btn btn-light no-print" onclick="openGlobalMemo()">編輯備註</button>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">📈 各樓層舖位狀態分佈</h2>
+          <div class="legend">
+            <span class="legend-item"><i class="dot" style="background:#0d9488"></i>營業中</span>
+            <span class="legend-item"><i class="dot" style="background:#bd9559"></i>試業中</span>
+            <span class="legend-item"><i class="dot" style="background:#2563eb"></i>即將開業</span>
+            <span class="legend-item"><i class="dot" style="background:#ff7475"></i>待確認</span>
+            <span class="legend-item"><i class="dot" style="background:#d1c4b9"></i>空置</span>
+          </div>
+        </div>
+        <div id="floorChart"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">🍩 整體出租及營業比例</h2>
+        </div>
+        <div id="donutChart" style="display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;"></div>
+        <div id="categorySummary" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);"></div>
+      </div>
+    </section>
+
+    <!-- Toolbar -->
+    <section class="toolbar">
+      <div class="toolbar-row">
+        <div class="pill-group" id="mainTabGroup">
+          <button class="pill active" onclick="setMainTab('shops', this)">🏬 全部店舖</button>
+          <button class="pill" onclick="setMainTab('diffs', this)">📝 今次更新對照 (<span id="diffCountBadge">0</span>)</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <input id="searchInput" class="search-input" type="text" placeholder="搜尋店名、舖號、電話、備註..." oninput="renderContent()" />
+          <button id="btnViewMode" class="btn btn-light" onclick="toggleViewMode()">📋 切換表格視圖</button>
+        </div>
+      </div>
+      <div class="toolbar-row" id="filterBar">
+        <div class="pill-group" id="floorFilters"></div>
+        <div class="pill-group" id="statusFilters"></div>
+      </div>
+      <div class="toolbar-row" id="categoryFilterRow" style="border-top:1px dashed var(--border);padding-top:10px;">
+        <div class="pill-group" id="categoryFilters"></div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section id="mainContent"></section>
+  </main>
+
+  <!-- Note & Handwriting Modal -->
+  <div id="noteModal" class="modal-backdrop">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div>
+          <h2 id="modalTitle">編輯備註</h2>
+          <div id="modalSub" style="font-size:12px;color:var(--muted);"></div>
+        </div>
+        <button class="btn btn-light" onclick="closeModal()">✕ 關閉</button>
+      </div>
+
+      <div id="modalDatesSection" class="date-inputs-grid" style="display:none;">
+        <div>
+          <label style="font-size:12.5px;font-weight:700;">🗓️ 試業日期</label>
+          <input id="modalSoftOpenInput" type="text" placeholder="例如：2026-12-16 或 待定" />
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:700;">🎉 正式開業日期</label>
+          <input id="modalGrandOpenInput" type="text" placeholder="例如：2026-12-18 或 待定" />
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <label style="font-size:13px;font-weight:700;">文字備註（自動顯示於 Dashboard 及列印報告）</label>
+        <textarea id="modalTextInput" placeholder="輸入巡查紀錄、聯絡事項或特別備註..."></textarea>
+      </div>
+
+      <div style="margin-top:14px;">
+        <label style="font-size:13px;font-weight:700;">手寫簽名 / 現場草圖備註（可用滑鼠或觸控筆書寫）</label>
+        <div class="canvas-toolbar">
+          <span style="font-size:12px;color:var(--muted);">筆色：</span>
+          <button class="color-btn active" style="background:#111827;" onclick="setPenColor('#111827', this)"></button>
+          <button class="color-btn" style="background:#2563eb;" onclick="setPenColor('#2563eb', this)"></button>
+          <button class="color-btn" style="background:#dc2626;" onclick="setPenColor('#dc2626', this)"></button>
+          <span style="font-size:12px;color:var(--muted);margin-left:6px;">粗細：</span>
+          <select id="penWidthSelect" onchange="state.penWidth = Number(this.value)" style="border:1px solid var(--border);border-radius:6px;padding:3px 6px;font-size:12px;">
+            <option value="1.8">幼</option>
+            <option value="2.8" selected>中</option>
+            <option value="4.8">粗</option>
+          </select>
+          <button class="btn btn-light" style="padding:4px 10px;font-size:12px;" onclick="clearCanvas()">🧹 清除畫布</button>
+        </div>
+        <canvas id="sketchCanvas" width="620" height="220"></canvas>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;">
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-light" style="font-size:12px;padding:6px 10px;" onclick="exportNotesJson()">📤 匯出全部備註</button>
+          <label class="btn btn-light" style="font-size:12px;padding:6px 10px;margin:0;cursor:pointer;">
+            📥 匯入備註
+            <input type="file" accept="application/json" style="display:none;" onchange="importNotesJson(event)" />
+          </label>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-light" onclick="closeModal()">取消</button>
+          <button class="btn btn-gold" onclick="saveModalNote()">💾 儲存備註</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/dashboard_data.js"></script>
+  <script>
+    let DATA = window.DASHBOARD_DATA || null;
+    let NOTES = {};
+    let state = {
+      mainTab: 'shops',
+      floor: 'ALL',
+      status: 'ALL',
+      category: 'ALL',
+      viewMode: 'cards', // 'cards' | 'table'
+      modalKey: null,
+      penColor: '#111827',
+      penWidth: 2.8,
+      drawing: false,
+      canvasDirty: false,
+    };
+
+    const STATUS_COLORS = {
+      '營業中': '#0d9488',
+      '試業中': '#bd9559',
+      '即將開業': '#2563eb',
+      '待確認': '#ff7475',
+      '空置': '#d1c4b9',
+    };
+
+    const CATEGORY_ZH = {
+      'Asian-Delights': '亞洲美饌',
+      'Café-Confectionery': '咖啡及烘焙甜品',
+      'Chinese-Cuisine': '中菜',
+      'Cocktail-Liquors': '酒吧及酒類',
+      'Confectionery': '烘焙及甜品',
+      'Light Meal': '輕食外賣',
+      'Western-Delicacies': '西式美饌',
+      'Beauty and Personal Care': '美容及個人護理',
+      'Convenience Store and Supermarket': '便利店及超市',
+      'Entertainment': '娛樂及潮玩',
+      'Retail': '零售百貨',
+      'Sports or Other': '運動及其他',
+    };
+
+    function mapCategoryZh(rawCat, sourceType) {
+      const c = String(rawCat || '').trim();
+      if (CATEGORY_ZH[c]) return CATEGORY_ZH[c];
+      if (c) return c;
+      if (sourceType === 'dines') return '餐飲美饌';
+      if (sourceType === 'shops') return '零售商店';
+      return '—';
+    }
+
+    function showToast(msg, type = 'info') {
+      const el = document.getElementById('toast');
+      el.className = `toast show ${type}`;
+      document.getElementById('toastMsg').textContent = msg;
+    }
+    function hideToast() {
+      document.getElementById('toast').className = 'toast';
+    }
+
+    const isLocalServer = ['127.0.0.1', 'localhost'].includes(location.hostname);
+
+    async function loadInitial() {
+      // Load notes from localStorage first, then try server /api/notes
+      try {
+        NOTES = JSON.parse(localStorage.getItem('the_angle_notes_v1') || '{}');
+      } catch { NOTES = {}; }
+
+      if (isLocalServer && location.protocol.startsWith('http')) {
+        try {
+          const [dRes, nRes] = await Promise.all([fetch('/api/data'), fetch('/api/notes')]);
+          if (dRes.ok) DATA = await dRes.json();
+          if (nRes.ok) {
+            const srvNotes = await nRes.json();
+            NOTES = { ...NOTES, ...srvNotes };
+            localStorage.setItem('the_angle_notes_v1', JSON.stringify(NOTES));
+          }
+        } catch (e) { /* fallback to dashboard_data.js */ }
+      }
+
+      if (!DATA) {
+        showToast('尚未載入資料，請先執行「一鍵更新_The_ANGLE.bat」或「啟動Dashboard.bat」。', 'err');
+        return;
+      }
+      renderAll();
+      // Auto-sync live official website API on every page load / F5 refresh
+      autoSyncOfficialOnLoad();
+    }
+
+    function normalizeUnitKeyJS(raw) {
+      if (!raw) return '';
+      let s = String(raw).trim().toLowerCase();
+      s = s.replace(/^(?:l\d+|g\/f|\d+\/f|g)\s*[-–—]\s*/, '');
+      s = s.replace(/kiosk no\./g, 'kiosk').replace(/kiosk no/g, 'kiosk');
+      s = s.replace(/[\s,，、\-–—]+/g, '');
+      s = s.replace(/^g(?=\d)/, '').replace(/&g(?=\d)/g, '&');
+      return s;
+    }
+
+    function normalizeFloorJS(rawFloor, rawUnit) {
+      const s = String(rawFloor || '').trim().toUpperCase();
+      if (['G', 'G/F', 'GF', '0'].includes(s)) return 'G/F';
+      const m = s.match(/^(\d+)(?:\/F)?$/);
+      if (m) return `${m[1]}/F`;
+      const u = String(rawUnit || '').trim().toUpperCase();
+      if (u.startsWith('G')) return 'G/F';
+      const m2 = u.match(/^L(\d+)-/);
+      if (m2) return `${m2[1]}/F`;
+      return s || '其他';
+    }
+
+    function displayUnitJS(raw) {
+      let s = String(raw || '').trim();
+      if (/^G\s*[-–—]\s*\d/i.test(s)) {
+        s = s.replace(/^G\s*[-–—]\s*/i, 'G');
+      } else {
+        s = s.replace(/^(?:L\d+|G\/F|\d+\/F|G)\s*[-–—]\s*/i, '');
+      }
+      return s.replace(/\s*&\s*/g, ' & ').trim();
+    }
+
+    function recomputeStats() {
+      const floorsOrder = ['G/F', '1/F', '2/F', '6/F', '7/F', '8/F', '9/F', '10/F'];
+      const totals = { total: 0, '營業中': 0, '試業中': 0, '即將開業': 0, '待確認': 0, '空置': 0, updatedToday: 0 };
+      const byFloor = {};
+      floorsOrder.forEach(f => byFloor[f] = { total: 0, '營業中': 0, '試業中': 0, '即將開業': 0, '待確認': 0, '空置': 0 });
+
+      for (const s of DATA.shops) {
+        totals.total++;
+        if (totals[s.status] !== undefined) totals[s.status]++;
+        if (s.updatedDate === DATA.today) totals.updatedToday++;
+        if (!byFloor[s.floor]) byFloor[s.floor] = { total: 0, '營業中': 0, '試業中': 0, '即將開業': 0, '待確認': 0, '空置': 0 };
+        byFloor[s.floor].total++;
+        if (byFloor[s.floor][s.status] !== undefined) byFloor[s.floor][s.status]++;
+      }
+      DATA.kpis = totals;
+      DATA.floorBreakdown = floorsOrder.filter(f => byFloor[f]).map(f => ({ floor: f, ...byFloor[f] }));
+    }
+
+    async function autoSyncOfficialOnLoad() {
+      const badge = document.getElementById('liveSyncBadge');
+      try {
+        const [sRes, dRes] = await Promise.all([
+          fetch('https://www.theangle.com.hk/api/shops?locale=zh-HK'),
+          fetch('https://www.theangle.com.hk/api/dines?locale=zh-HK')
+        ]);
+        if (!sRes.ok || !dRes.ok) throw new Error('API 無法連線');
+        const [sJson, dJson] = await Promise.all([sRes.json(), dRes.json()]);
+        const apiItems = [
+          ...(sJson.data || []).map(x => ({ ...x, _source: 'shops' })),
+          ...(dJson.data || []).map(x => ({ ...x, _source: 'dines' }))
+        ];
+
+        const byKey = new Map(DATA.shops.map(s => [normalizeUnitKeyJS(s.unit), s]));
+        let liveChanges = 0;
+        const todayStr = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Hong_Kong' }).format(new Date());
+
+        for (const item of apiItems) {
+          const key = normalizeUnitKeyJS(item.shop_number);
+          if (!key) continue;
+          const hours = String(item.opening_hours || '—').replace(/\s*[-–—]\s*/g, '-').replace(/\s+/g, ' ').trim() || '—';
+          const apiStatus = (!hours || hours === '—' || hours.includes('即將開業')) ? '即將開業' : '營業中';
+          const logoUrl = (item.logo && item.logo.src) || '';
+          const thumbnailUrl = (item.thumbnail && item.thumbnail.src) || '';
+          const phone = (item.phone_number || '—').trim() || '—';
+          const name = (item.shop_name || '').trim();
+          const catZh = mapCategoryZh(item.category, item._source);
+
+          const existing = byKey.get(key);
+          if (existing) {
+            if (logoUrl) existing.logoUrl = logoUrl;
+            if (thumbnailUrl) existing.thumbnailUrl = thumbnailUrl;
+            if (catZh && catZh !== '—') existing.category = catZh;
+            existing.sourceType = item._source;
+            const normPhoneOld = existing.phone.replace(/\s+/g, '');
+            const normPhoneNew = phone.replace(/\s+/g, '');
+            const hasRealPhone = !['', '—', '-', 'N/A', 'TBC'].includes(phone);
+            const phoneChanged = hasRealPhone && normPhoneOld !== normPhoneNew;
+            const statusChanged = existing.status !== '試業中' && existing.status !== apiStatus;
+            if (phoneChanged || statusChanged) {
+              if (phoneChanged) existing.phone = phone;
+              if (statusChanged) existing.status = apiStatus;
+              existing.updatedDate = todayStr;
+              liveChanges++;
+            }
+          } else {
+            const floor = normalizeFloorJS(item.floor, item.shop_number);
+            const newShop = {
+              id: key,
+              floor,
+              unit: displayUnitJS(item.shop_number),
+              status: apiStatus,
+              category: catZh,
+              name,
+              phone,
+              hours,
+              note: `${todayStr} 網頁即時偵測官網新店舖`,
+              updatedDate: todayStr,
+              logoUrl,
+              thumbnailUrl,
+              inOfficialApi: true,
+              sourceType: item._source
+            };
+            DATA.shops.push(newShop);
+            byKey.set(key, newShop);
+            liveChanges++;
+          }
+        }
+
+        DATA.apiCount = apiItems.length;
+        DATA.generatedAt = new Date().toLocaleString('zh-HK', { hour12: false });
+        recomputeStats();
+        renderAll();
+        badge.style.background = 'rgba(16, 185, 129, 0.22)';
+        badge.style.color = '#a7f3d0';
+        badge.textContent = liveChanges > 0
+          ? `🟢 已即時同步官網（${apiItems.length} 間），偵測到 ${liveChanges} 項最新變動`
+          : `🟢 已即時對照官網（${apiItems.length} 間商戶最新）`;
+      } catch (e) {
+        badge.style.background = 'rgba(245, 158, 11, 0.2)';
+        badge.style.color = '#fde68a';
+        badge.textContent = '🟡 離線快取模式（無法連線官網即時檢查）';
+      }
+    }
+
+    async function triggerSync() {
+      const btn = document.getElementById('btnSync');
+      if (!isLocalServer) {
+        btn.disabled = true;
+        btn.textContent = '⏳ 正在重新對照官網...';
+        try {
+          await autoSyncOfficialOnLoad();
+          showToast('✅ 已重新對照官網最新資料！', 'ok');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '🔄 即時刷新官網資料';
+        }
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = '⏳ 正在同步官網與 Excel...';
+      showToast('正在從 The ANGLE 官網抓取最新店舖資料並同步 Google Drive Excel...', 'info');
+      try {
+        const res = await fetch('/api/sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ upload: true })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.ok) throw new Error(json.error || '同步失敗');
+        DATA = json.data;
+        renderAll();
+        const meta = DATA.syncMeta || {};
+        showToast(`✅ 同步完成！官網共 ${DATA.apiCount} 間商戶，偵測變動 ${meta.liveChangesCount || 0} 項。${meta.uploadOk ? '已更新至 Google Drive Excel。' : '（本機已更新）'}`, 'ok');
+      } catch (err) {
+        showToast('❌ 同步失敗：' + err.message, 'err');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔄 一鍵更新官網及同步 Excel';
+      }
+    }
+
+    function renderAll() {
+      const occRate = DATA.kpis.total ? Math.round(((DATA.kpis.total - (DATA.kpis['空置'] || 0)) / DATA.kpis.total) * 100) : 0;
+      document.getElementById('headerSubtitle').textContent =
+        `最後同步：${DATA.generatedAt} ｜ 官網目錄：${DATA.apiCount} 間商戶 ｜ 總舖位：${DATA.kpis.total} ｜ 出租率：${occRate}%`;
+      const btnExcel = document.getElementById('btnExcelLink');
+      if (DATA.spreadsheetUrl) {
+        btnExcel.href = DATA.spreadsheetUrl;
+        btnExcel.style.display = 'inline-flex';
+      } else {
+        btnExcel.style.display = 'none';
+      }
+      if (!isLocalServer) {
+        document.getElementById('btnSync').textContent = '🔄 即時刷新官網資料';
+      }
+      document.getElementById('diffCountBadge').textContent = (DATA.diffs || []).length;
+
+      renderKPIs();
+      renderGlobalMemo();
+      renderCharts();
+      renderFilters();
+      renderContent();
+    }
+
+    function renderKPIs() {
+      const k = DATA.kpis;
+      const items = [
+        { key: 'ALL', label: '總舖位數', val: k.total, color: 'var(--ink)', sub: '全場統計單位' },
+        { key: '營業中', label: '營業中', val: k['營業中'], color: 'var(--green)', sub: `${Math.round((k['營業中']/Math.max(k.total,1))*100)}% 佔比` },
+        { key: '試業中', label: '試業中', val: k['試業中'], color: 'var(--amber)', sub: 'Soft Opening' },
+        { key: '即將開業', label: '即將開業', val: k['即將開業'], color: 'var(--blue)', sub: 'Coming Soon' },
+        { key: '待確認', label: '待確認', val: k['待確認'], color: 'var(--purple)', sub: '需現場/電話核實' },
+        { key: '空置', label: '空置', val: k['空置'], color: 'var(--slate)', sub: '待租舖位' },
+        { key: 'UPDATED', label: `今日更新 (${DATA.today.slice(5)})`, val: k.updatedToday, color: 'var(--gold)', sub: '本次同步日期' },
+      ];
+      document.getElementById('kpiGrid').innerHTML = items.map(it => {
+        const isActive = (it.key === state.status) || (it.key === 'ALL' && state.status === 'ALL');
+        return `
+          <div class="kpi-card ${isActive ? 'active' : ''}" onclick="filterFromKPI('${it.key}')">
+            <div class="kpi-bar" style="background:${it.color}"></div>
+            <div class="kpi-label">${it.label}</div>
+            <div class="kpi-val" style="color:${it.color}">${it.val}</div>
+            <div class="kpi-sub">${it.sub}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterFromKPI(key) {
+      state.mainTab = 'shops';
+      state.status = (key === 'UPDATED') ? 'ALL' : key;
+      if (key === 'UPDATED') {
+        document.getElementById('searchInput').value = DATA.today;
+      } else if (document.getElementById('searchInput').value === DATA.today) {
+        document.getElementById('searchInput').value = '';
+      }
+      renderKPIs();
+      renderFilters();
+      renderContent();
+    }
+
+    function renderGlobalMemo() {
+      const gm = NOTES['__GLOBAL__'] || {};
+      const bar = document.getElementById('globalMemoBar');
+      const txtEl = document.getElementById('globalMemoText');
+      const imgEl = document.getElementById('globalMemoSketchImg');
+      if (gm.text || gm.sketch) {
+        bar.style.display = 'flex';
+        txtEl.textContent = gm.text || '（僅手寫草圖備註）';
+        if (gm.sketch) {
+          imgEl.src = gm.sketch;
+          imgEl.style.display = 'block';
+        } else {
+          imgEl.style.display = 'none';
+        }
+      } else {
+        bar.style.display = 'none';
+      }
+    }
+
+    function renderCharts() {
+      // 1. Floor stacked horizontal bar chart (SVG)
+      const rows = DATA.floorBreakdown || [];
+      const maxTotal = Math.max(...rows.map(r => r.total), 1);
+      const keys = ['營業中', '試業中', '即將開業', '待確認', '空置'];
+      const svgH = rows.length * 32 + 12;
+      let barsHtml = `<svg viewBox="0 0 640 ${svgH}" width="100%" style="max-height:280px;">`;
+      rows.forEach((r, idx) => {
+        const y = idx * 32 + 6;
+        barsHtml += `<text x="0" y="${y + 16}" font-size="12" font-weight="700" fill="var(--ink)">${r.floor}</text>`;
+        let x = 52;
+        const availW = 530;
+        keys.forEach(k => {
+          const cnt = r[k] || 0;
+          if (cnt > 0) {
+            const w = (cnt / maxTotal) * availW;
+            barsHtml += `<rect x="${x}" y="${y + 3}" width="${Math.max(w - 1, 2)}" height="18" rx="3" fill="${STATUS_COLORS[k]}"><title>${r.floor} ${k}: ${cnt}</title></rect>`;
+            if (w > 18) {
+              barsHtml += `<text x="${x + w / 2}" y="${y + 16}" font-size="10" font-weight="700" fill="#161514" text-anchor="middle">${cnt}</text>`;
+            }
+            x += w;
+          }
+        });
+        barsHtml += `<text x="${x + 8}" y="${y + 16}" font-size="11" font-weight="700" fill="var(--muted)">${r.total}</text>`;
+      });
+      barsHtml += `</svg>`;
+      document.getElementById('floorChart').innerHTML = barsHtml;
+
+      // 2. Donut Chart (SVG)
+      const total = Math.max(DATA.kpis.total, 1);
+      const r = 58, cx = 75, cy = 75, circ = 2 * Math.PI * r;
+      let offset = 0;
+      let segs = '';
+      let legend = '<div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">';
+      keys.forEach(k => {
+        const cnt = DATA.kpis[k] || 0;
+        const pct = (cnt / total) * 100;
+        const dash = (cnt / total) * circ;
+        if (cnt > 0) {
+          segs += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${STATUS_COLORS[k]}" stroke-width="20" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" />`;
+          offset += dash;
+        }
+        legend += `<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
+          <span class="legend-item"><i class="dot" style="background:${STATUS_COLORS[k]}"></i>${k}</span>
+          <strong>${cnt} (${pct.toFixed(0)}%)</strong>
+        </div>`;
+      });
+      legend += '</div>';
+      const svgDonut = `
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          ${segs}
+          <text x="75" y="72" text-anchor="middle" font-size="22" font-weight="800" style="fill:var(--ink)">${DATA.kpis.total}</text>
+          <text x="75" y="90" text-anchor="middle" font-size="11" style="fill:var(--muted)">總舖位</text>
+        </svg>
+      `;
+      document.getElementById('donutChart').innerHTML = svgDonut + legend;
+
+      // 3. Official Category Summary Pills inside Donut Panel
+      const catCounts = {};
+      (DATA.shops || []).forEach(s => {
+        if (s.status === '空置' || !s.category || s.category === '—') return;
+        catCounts[s.category] = (catCounts[s.category] || 0) + 1;
+      });
+      const topCats = Object.entries(catCounts).sort((a, b) => b[1] - a[1]);
+      document.getElementById('categorySummary').innerHTML = `
+        <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:8px;">🏷️ 官網店舖分類統計</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          ${topCats.map(([cat, cnt]) =>
+            `<span onclick="setCategory('${escapeHtml(cat)}')" style="cursor:pointer;font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--surface-warm);border:1px solid var(--border);color:var(--ink);">
+              ${escapeHtml(cat)} <strong style="color:var(--gold);">${cnt}</strong>
+            </span>`
+          ).join('')}
+        </div>
+      `;
+    }
+
+    function renderFilters() {
+      const floors = ['ALL', ...new Set(DATA.shops.map(s => s.floor))];
+      document.getElementById('floorFilters').innerHTML = floors.map(fl =>
+        `<button class="pill ${state.floor === fl ? 'active' : ''}" onclick="setFloor('${fl}')">${fl === 'ALL' ? '全部樓層' : fl}</button>`
+      ).join('');
+
+      const statuses = ['ALL', '營業中', '試業中', '即將開業', '待確認', '空置'];
+      document.getElementById('statusFilters').innerHTML = statuses.map(st =>
+        `<button class="pill ${state.status === st ? 'active' : ''}" onclick="setStatus('${st}')">${st === 'ALL' ? '全部狀態' : st}</button>`
+      ).join('');
+
+      const catCounts = {};
+      let dinesCnt = 0, shopsCnt = 0;
+      DATA.shops.forEach(s => {
+        if (s.sourceType === 'dines') dinesCnt++;
+        if (s.sourceType === 'shops') shopsCnt++;
+        if (s.category && s.category !== '—') {
+          catCounts[s.category] = (catCounts[s.category] || 0) + 1;
+        }
+      });
+      const sortedCats = Object.entries(catCounts).sort((a, b) => b[1] - a[1]).map(([c]) => c);
+      const catButtons = [
+        { key: 'ALL', label: '全部分類' },
+        { key: '__DINES__', label: `🍽️ 餐飲美饌 (${dinesCnt})` },
+        { key: '__SHOPS__', label: `🛍️ 零售商店 (${shopsCnt})` },
+        ...sortedCats.map(c => ({ key: c, label: `${c} (${catCounts[c]})` }))
+      ];
+      document.getElementById('categoryFilters').innerHTML = catButtons.map(b =>
+        `<button class="pill ${state.category === b.key ? 'active' : ''}" onclick="setCategory('${escapeHtml(b.key)}')">${escapeHtml(b.label)}</button>`
+      ).join('');
+    }
+
+    function setMainTab(tab, el) {
+      state.mainTab = tab;
+      document.querySelectorAll('#mainTabGroup .pill').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+      document.getElementById('filterBar').style.display = tab === 'shops' ? 'flex' : 'none';
+      document.getElementById('categoryFilterRow').style.display = tab === 'shops' ? 'flex' : 'none';
+      renderContent();
+    }
+    function setFloor(fl) { state.floor = fl; renderFilters(); renderContent(); }
+    function setStatus(st) { state.status = st; renderKPIs(); renderFilters(); renderContent(); }
+    function setCategory(cat) {
+      state.mainTab = 'shops';
+      state.category = cat;
+      renderFilters();
+      renderContent();
+    }
+    function toggleViewMode() {
+      state.viewMode = state.viewMode === 'cards' ? 'table' : 'cards';
+      document.getElementById('btnViewMode').textContent =
+        state.viewMode === 'cards' ? '📋 切換表格視圖' : '🖼️ 切換圖文卡片';
+      renderContent();
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function getFilteredShops() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      return DATA.shops.filter(s => {
+        if (state.floor !== 'ALL' && s.floor !== state.floor) return false;
+        if (state.status !== 'ALL' && s.status !== state.status) return false;
+        if (state.category === '__DINES__' && s.sourceType !== 'dines') return false;
+        if (state.category === '__SHOPS__' && s.sourceType !== 'shops') return false;
+        if (!['ALL', '__DINES__', '__SHOPS__'].includes(state.category) && s.category !== state.category) return false;
+        if (q) {
+          const custom = NOTES[s.id] || {};
+          const dates = getShopDates(s);
+          const hay = [s.floor, s.unit, s.name, s.phone, s.hours, s.note, s.category, s.updatedDate, dates.soft, dates.grand, custom.text || ''].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderContent() {
+      const container = document.getElementById('mainContent');
+      if (state.mainTab === 'diffs') {
+        const diffs = DATA.diffs || [];
+        if (!diffs.length) {
+          container.innerHTML = `<div class="panel">今次同步未有變動紀錄。</div>`;
+          return;
+        }
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>樓層</th><th>舖號</th><th>商戶名稱</th><th>更新項目摘要</th><th>更新前</th><th>更新後</th><th>日期</th></tr>
+              </thead>
+              <tbody>
+                ${diffs.map(d => `
+                  <tr>
+                    <td><strong>${escapeHtml(d.floor)}</strong></td>
+                    <td>${escapeHtml(d.unit)}</td>
+                    <td><strong>${escapeHtml(d.name)}</strong></td>
+                    <td>${escapeHtml(d.summary)}</td>
+                    <td style="color:#6b7280;">${escapeHtml(d.before)}</td>
+                    <td style="color:#065f46;">${escapeHtml(d.after)}</td>
+                    <td style="white-space:nowrap;">${escapeHtml(d.date)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        return;
+      }
+
+      const list = getFilteredShops();
+      const catLabel = state.category === 'ALL' ? '全部分類' : (state.category === '__DINES__' ? '餐飲美饌' : (state.category === '__SHOPS__' ? '零售商店' : state.category));
+      const filterDesc = [
+        state.floor === 'ALL' ? '全部樓層' : state.floor,
+        state.status === 'ALL' ? '全部狀態' : state.status,
+        catLabel,
+      ].join(' · ');
+      document.getElementById('printMetaLine').textContent =
+        `列印時間：${new Date().toLocaleString('zh-HK')} ｜ 數據基準：${DATA.generatedAt} ｜ 篩選：${filterDesc}（共 ${list.length} 間）`;
+
+      if (!list.length) {
+        container.innerHTML = `<div class="panel">找不到符合條件的店舖。</div>`;
+        return;
+      }
+
+      if (state.viewMode === 'table') {
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Logo</th><th>樓層</th><th>舖號</th><th>狀態</th><th>商戶名稱</th><th>電話</th><th>營業時間</th><th>試業日期</th><th>正式開業日期</th><th>備註／手寫紀錄</th><th>更新</th><th class="no-print">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(s => {
+                  const custom = NOTES[s.id] || {};
+                  const dates = getShopDates(s);
+                  const imgUrl = s.logoUrl || s.thumbnailUrl;
+                  return `
+                    <tr>
+                      <td>${imgUrl ? `<img class="td-logo" src="${escapeHtml(imgUrl)}" alt="" loading="lazy" />` : '—'}</td>
+                      <td><strong>${escapeHtml(s.floor)}</strong></td>
+                      <td>${escapeHtml(s.unit)}</td>
+                      <td><span class="badge badge-${escapeHtml(s.status)}">${escapeHtml(s.status)}</span></td>
+                      <td><strong>${escapeHtml(s.name)}</strong><div style="font-size:11px;color:var(--muted);">${escapeHtml(s.category)}</div></td>
+                      <td style="white-space:nowrap;">${escapeHtml(s.phone)}</td>
+                      <td style="white-space:pre-line;min-width:140px;">${escapeHtml(s.hours)}</td>
+                      <td style="white-space:nowrap;">${escapeHtml(dates.soft || '—')}</td>
+                      <td style="white-space:nowrap;">${escapeHtml(dates.grand || '—')}</td>
+                      <td style="max-width:240px;">
+                        ${s.note ? `<div style="font-size:11px;color:var(--muted);">${escapeHtml(s.note)}</div>` : ''}
+                        ${custom.text ? `<div style="font-size:11.5px;color:var(--amber);margin-top:3px;">✍️ ${escapeHtml(custom.text)}</div>` : ''}
+                        ${custom.sketch ? `<img class="shop-sketch-preview" src="${custom.sketch}" alt="手寫" />` : ''}
+                      </td>
+                      <td style="white-space:nowrap;">${escapeHtml(s.updatedDate)}</td>
+                      <td class="no-print"><button class="btn btn-light" style="padding:4px 8px;font-size:11px;" onclick="openShopModal('${escapeHtml(s.id)}')">✍️ 備註</button></td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `<div class="cards-grid">${list.map(s => {
+        const custom = NOTES[s.id] || {};
+        const dates = getShopDates(s);
+        const thumb = s.thumbnailUrl || s.logoUrl;
+        const logo = s.logoUrl;
+        return `
+          <article class="shop-card">
+            <div class="shop-media">
+              ${thumb
+                ? `<img class="thumb" src="${escapeHtml(thumb)}" alt="${escapeHtml(s.name)}" loading="lazy" />`
+                : `<div style="font-size:13px;font-weight:700;color:#94a3b8;">${escapeHtml(s.floor)} · ${escapeHtml(s.unit)}</div>`
+              }
+              ${logo && logo !== thumb ? `<img class="shop-logo-float" src="${escapeHtml(logo)}" alt="" loading="lazy" />` : ''}
+              <span class="shop-unit-tag">${escapeHtml(s.floor)} · ${escapeHtml(s.unit)}</span>
+              <span class="badge badge-${escapeHtml(s.status)} shop-status-float">${escapeHtml(s.status)}</span>
+            </div>
+            <div class="shop-body">
+              <h3 class="shop-name">${escapeHtml(s.name)}</h3>
+              <div class="shop-meta">
+                <span>🏷️ ${escapeHtml(s.category)}</span>
+                <span>📞 ${escapeHtml(s.phone)}</span>
+              </div>
+              ${(dates.soft || dates.grand) ? `
+                <div class="shop-dates">
+                  <span>🗓️ 試業：<strong>${escapeHtml(dates.soft || '—')}</strong></span>
+                  <span>🎉 正式開業：<strong>${escapeHtml(dates.grand || '—')}</strong></span>
+                </div>
+              ` : ''}
+              <div class="shop-hours">${escapeHtml(s.hours)}</div>
+              ${s.note ? `<div class="shop-note-box">📋 ${escapeHtml(s.note)}</div>` : ''}
+              ${(custom.text || custom.sketch) ? `
+                <div class="shop-note-box" style="background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a;">
+                  ${custom.text ? `<div>✍️ <strong>現場備註：</strong>${escapeHtml(custom.text)}</div>` : ''}
+                  ${custom.sketch ? `<img class="shop-sketch-preview" src="${custom.sketch}" alt="手寫" />` : ''}
+                </div>
+              ` : ''}
+            </div>
+            <div class="shop-footer">
+              <span>更新：${escapeHtml(s.updatedDate || '—')}</span>
+              <button class="btn btn-light no-print" style="padding:4px 10px;font-size:11.5px;" onclick="openShopModal('${escapeHtml(s.id)}')">✍️ 手寫 / 備註</button>
+            </div>
+          </article>
+        `;
+      }).join('')}</div>`;
+    }
+
+    /* Modal & Handwriting Canvas */
+    const canvas = document.getElementById('sketchCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function initCanvasEvents() {
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height),
+        };
+      };
+      const start = (e) => {
+        e.preventDefault();
+        state.drawing = true;
+        state.canvasDirty = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      };
+      const move = (e) => {
+        if (!state.drawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineWidth = state.penWidth || 2.8;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = state.penColor;
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
+      const end = () => { state.drawing = false; };
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', end);
+    }
+
+    function setPenColor(c, btn) {
+      state.penColor = c;
+      document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function clearCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      state.canvasDirty = true;
+    }
+
+    function isCanvasBlank() {
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      for (let i = 3; i < data.length; i += 4) {
+        if (data[i] !== 0) return false;
+      }
+      return true;
+    }
+
+    function getShopDates(s) {
+      const custom = NOTES[s.id] || {};
+      return {
+        soft: (custom.softOpenDate !== undefined ? custom.softOpenDate : s.softOpenDate) || '',
+        grand: (custom.grandOpenDate !== undefined ? custom.grandOpenDate : s.grandOpenDate) || '',
+      };
+    }
+
+    function openModalForKey(key, title, sub, shopObj = null) {
+      state.modalKey = key;
+      state.canvasDirty = false;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalSub').textContent = sub;
+      const cur = NOTES[key] || {};
+      document.getElementById('modalTextInput').value = cur.text || '';
+
+      const datesSection = document.getElementById('modalDatesSection');
+      if (key === '__GLOBAL__' || !shopObj) {
+        datesSection.style.display = 'none';
+      } else {
+        datesSection.style.display = 'grid';
+        const dates = getShopDates(shopObj);
+        document.getElementById('modalSoftOpenInput').value = dates.soft;
+        document.getElementById('modalGrandOpenInput').value = dates.grand;
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (cur.sketch) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        img.src = cur.sketch;
+      }
+      document.getElementById('noteModal').classList.add('open');
+    }
+
+    function openShopModal(id) {
+      const shop = DATA.shops.find(s => s.id === id);
+      if (!shop) return;
+      openModalForKey(id, `✍️ ${shop.name}`, `${shop.floor} · ${shop.unit} ｜ ${shop.status}`, shop);
+    }
+
+    function openGlobalMemo() {
+      openModalForKey('__GLOBAL__', '✍️ 巡查手寫備註 / 現場總結', '顯示於儀表板頂部及列印報告', null);
+    }
+
+    function closeModal() {
+      document.getElementById('noteModal').classList.remove('open');
+      state.modalKey = null;
+    }
+
+    async function saveModalNote() {
+      if (!state.modalKey) return;
+      const text = document.getElementById('modalTextInput').value.trim();
+      const blank = isCanvasBlank();
+      const sketch = blank ? '' : canvas.toDataURL('image/png');
+      const isGlobal = state.modalKey === '__GLOBAL__';
+      const softOpenDate = isGlobal ? '' : document.getElementById('modalSoftOpenInput').value.trim();
+      const grandOpenDate = isGlobal ? '' : document.getElementById('modalGrandOpenInput').value.trim();
+
+      const shop = isGlobal ? null : DATA.shops.find(s => s.id === state.modalKey);
+      const datesDiffer = shop && (softOpenDate !== (shop.softOpenDate || '') || grandOpenDate !== (shop.grandOpenDate || ''));
+
+      if (!text && !sketch && !datesDiffer) {
+        delete NOTES[state.modalKey];
+      } else {
+        const entry = { text, sketch, updatedAt: new Date().toISOString() };
+        if (!isGlobal) {
+          entry.softOpenDate = softOpenDate;
+          entry.grandOpenDate = grandOpenDate;
+        }
+        NOTES[state.modalKey] = entry;
+      }
+      localStorage.setItem('the_angle_notes_v1', JSON.stringify(NOTES));
+
+      if (location.protocol.startsWith('http')) {
+        try {
+          await fetch('/api/notes', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(NOTES)
+          });
+        } catch {}
+      }
+
+      closeModal();
+      renderGlobalMemo();
+      renderContent();
+      showToast('💾 已儲存備註及手寫紀錄。', 'ok');
+    }
+
+    function exportNotesJson() {
+      const blob = new Blob([JSON.stringify(NOTES, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `The_ANGLE_巡查備註_${new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Hong_Kong' }).format(new Date())}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('📤 已匯出全部備註檔（可傳給同事匯入）。', 'ok');
+    }
+
+    async function importNotesJson(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      try {
+        const imported = JSON.parse(await file.text());
+        NOTES = { ...NOTES, ...imported };
+        localStorage.setItem('the_angle_notes_v1', JSON.stringify(NOTES));
+        if (location.protocol.startsWith('http')) {
+          await fetch('/api/notes', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(NOTES)
+          });
+        }
+        closeModal();
+        renderGlobalMemo();
+        renderContent();
+        showToast('📥 已成功匯入並合併備註紀錄！', 'ok');
+      } catch {
+        showToast('❌ 匯入失敗，請確認檔案格式為正確的備註 JSON。', 'err');
+      }
+      ev.target.value = '';
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle('light-theme');
+      document.getElementById('btnTheme').textContent = isLight ? '🌙 深色' : '☀️ 淺色';
+      localStorage.setItem('the_angle_theme', isLight ? 'light' : 'dark');
+    }
+
+    if (localStorage.getItem('the_angle_theme') === 'light') {
+      document.body.classList.add('light-theme');
+      document.getElementById('btnTheme').textContent = '🌙 深色';
+    }
+
+    initCanvasEvents();
+    loadInitial();
+  </script>
+</body>
+</html>
