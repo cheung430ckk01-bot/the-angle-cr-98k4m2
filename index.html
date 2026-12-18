@@ -8,57 +8,64 @@
   <link rel="icon" href="https://www.theangle.com.hk/images/favicon.png" />
   <style>
     :root {
-      --bg: #161514;
-      --bg-grad: linear-gradient(180deg, #161514 0%, #1d1b19 55%, #23201d 100%);
-      --surface: #242220;
-      --surface-warm: #2d2a27;
-      --ink: #f5f2ed;
-      --muted: #b3aaa2;
-      --border: #3c3733;
-      --taupe: #918479;
-      --taupe-soft: #5c534c;
-      --navy: #bd9559;
-      --gold: #bd9559;
-      --gold-soft: rgba(189, 149, 89, 0.16);
-      --coral: #ff7475;
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at 18% 0%, #15233b 0%, #0b1120 48%, #090e1a 100%);
+      --surface: #111b2b;
+      --surface-warm: #162235;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+      --taupe: #64748b;
+      --taupe-soft: #334155;
+      --navy: #0f172a;
+      --gold: #38bdf8;
+      --gold-soft: rgba(56, 189, 248, 0.12);
+      --coral: #f87171;
       --green: #2dd4bf;
-      --green-bg: rgba(13, 148, 136, 0.18);
-      --amber: #e2b878;
-      --amber-bg: rgba(189, 149, 89, 0.2);
-      --blue: #60a5fa;
-      --blue-bg: rgba(37, 99, 235, 0.2);
-      --purple: #f9a8d4;
-      --purple-bg: rgba(255, 116, 117, 0.18);
-      --slate: #b8afa7;
-      --slate-bg: rgba(145, 132, 121, 0.22);
-      --red: #ff7475;
-      --red-bg: rgba(255, 116, 117, 0.18);
-      --shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.22);
+      --green-bg: rgba(20, 184, 166, 0.16);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.16);
+      --purple: #f87171;
+      --purple-bg: rgba(248, 113, 113, 0.18);
+      --slate: #94a3b8;
+      --slate-bg: rgba(148, 163, 184, 0.16);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.18);
+      --toast-ok-fg: #99f6e4;
+      --toast-err-fg: #fecaca;
+      --toast-info-fg: #bae6fd;
+      --shadow: 0 4px 16px rgba(2, 6, 23, 0.45);
       --radius: 14px;
     }
 
     body.light-theme {
       --bg: #f5f3f0;
-      --bg-grad: linear-gradient(180deg, #fafafa 0%, #f1efec 50%, #eae5e5 100%);
+      --bg-grad: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 55%, #e2e8f0 100%);
       --surface: #ffffff;
-      --surface-warm: #fafafa;
-      --ink: #262626;
-      --muted: #727272;
-      --border: #eae5e5;
-      --navy: #262626;
-      --gold-soft: #fbf7f1;
+      --surface-warm: #f8fafc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --navy: #0f172a;
+      --gold: #0284c7;
+      --gold-soft: #f0f9ff;
       --green: #0d9488;
-      --green-bg: #e8f7f5;
-      --amber: #bd9559;
-      --amber-bg: #fdf6ea;
-      --blue: #2563eb;
-      --blue-bg: #ebf2ff;
-      --purple: #9b6b6b;
-      --purple-bg: #f7efef;
-      --slate: #918479;
-      --slate-bg: #f1efec;
-      --red-bg: #fff1f1;
-      --shadow: 0 2px 6px rgba(38, 38, 38, 0.04), 0 8px 20px rgba(145, 132, 121, 0.08);
+      --green-bg: #e6f7f5;
+      --amber: #d97706;
+      --amber-bg: #fef6e6;
+      --blue: #0284c7;
+      --blue-bg: #e0f2fe;
+      --purple: #e11d48;
+      --purple-bg: #ffe4e6;
+      --slate: #64748b;
+      --slate-bg: #f1f5f9;
+      --red-bg: #fee2e2;
+      --toast-ok-fg: #065f46;
+      --toast-err-fg: #991b1b;
+      --toast-info-fg: #1e40af;
+      --shadow: 0 2px 6px rgba(15, 23, 42, 0.05), 0 8px 20px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; }
@@ -71,16 +78,36 @@
       min-height: 100vh;
     }
 
-    /* Header — Official The ANGLE Charcoal & Taupe + #bd9559 Gold */
+    /* Header — Midnight Navy Control Room Glass */
     .topbar {
-      background: linear-gradient(135deg, #1b1918 0%, #262321 60%, #332e2a 100%);
-      color: #fff;
-      padding: 18px 28px;
-      border-bottom: 3px solid var(--gold);
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(10px);
+      color: #f8fafc;
+      padding: 15px 26px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 4px 22px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 24px rgba(2, 6, 23, 0.55);
+    }
+    .hk-clock {
+      text-align: right;
+      line-height: 1.15;
+      padding-left: 10px;
+      border-left: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .hk-clock-time {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+    }
+    .hk-clock-date {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 2px;
+      white-space: nowrap;
     }
     .topbar-inner {
       max-width: 1440px;
@@ -147,17 +174,18 @@
       font-family: inherit;
     }
     .btn-gold {
-      background: var(--gold);
-      color: #fff;
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #f8fafc;
     }
-    .btn-gold:hover { background: #a18049; transform: translateY(-1px); }
+    .btn-gold:hover { background: #e2e8f0; transform: translateY(-1px); }
     .btn-gold:disabled { opacity: 0.6; cursor: wait; transform: none; }
     .btn-outline-light {
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      border-color: rgba(255,255,255,0.24);
+      background: #162235;
+      color: #e2e8f0;
+      border-color: rgba(148, 163, 184, 0.24);
     }
-    .btn-outline-light:hover { background: rgba(255,255,255,0.2); }
+    .btn-outline-light:hover { background: #1e2d45; border-color: rgba(148, 163, 184, 0.42); }
     .btn-light {
       background: var(--surface-warm);
       color: var(--ink);
@@ -183,9 +211,9 @@
       border: 1px solid;
     }
     .toast.show { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .toast.ok { background: var(--green-bg); color: #065f46; border-color: #a7f3d0; }
-    .toast.err { background: var(--red-bg); color: #991b1b; border-color: #fecaca; }
-    .toast.info { background: var(--blue-bg); color: #1e40af; border-color: #bfdbfe; }
+    .toast.ok { background: var(--green-bg); color: var(--toast-ok-fg); border-color: rgba(45, 212, 191, 0.35); }
+    .toast.err { background: var(--red-bg); color: var(--toast-err-fg); border-color: rgba(248, 113, 113, 0.35); }
+    .toast.info { background: var(--blue-bg); color: var(--toast-info-fg); border-color: rgba(56, 189, 248, 0.35); }
 
     /* KPI Grid */
     .kpi-grid {
@@ -201,16 +229,24 @@
       padding: 16px 18px;
       box-shadow: var(--shadow);
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
       position: relative;
       overflow: hidden;
     }
-    .kpi-card:hover { transform: translateY(-2px); border-color: var(--gold); }
-    .kpi-card.active { border: 2px solid var(--gold); background: var(--gold-soft); }
+    .kpi-card:hover { transform: translateY(-2px); border-color: rgba(148, 163, 184, 0.45); }
+    .kpi-card.active {
+      border: 1.5px solid #cbd5e1;
+      background: #162338;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.16);
+    }
+    body.light-theme .kpi-card.active {
+      border: 1.5px solid var(--gold);
+      background: var(--gold-soft);
+    }
     .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
     .kpi-val { font-size: 28px; font-weight: 800; margin-top: 4px; letter-spacing: -0.5px; }
     .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .kpi-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+    .kpi-bar { position: absolute; left: 0; right: 0; top: 0; height: 2.5px; }
 
     /* Charts Row */
     .charts-grid {
@@ -271,13 +307,14 @@
     }
     .global-memo-content { flex: 1; min-width: 240px; }
     .global-memo-content h3 { margin: 0 0 4px; font-size: 14px; }
-    .global-memo-text { font-size: 13px; color: #374151; white-space: pre-wrap; }
+    .global-memo-text { font-size: 13px; color: var(--ink); white-space: pre-wrap; }
     .global-memo-sketch { max-height: 76px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #fff; }
 
     /* Tabs & Filters */
     .toolbar {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 2px solid rgba(248, 113, 113, 0.75);
       border-radius: var(--radius);
       padding: 14px 16px;
       margin-bottom: 18px;
@@ -286,6 +323,8 @@
       flex-direction: column;
       gap: 12px;
     }
+    .panel-accent-amber { border-top: 2px solid #f59e0b; }
+    .panel-accent-cyan { border-top: 2px solid #38bdf8; }
     .toolbar-row {
       display: flex;
       flex-wrap: wrap;
@@ -312,9 +351,14 @@
     }
     .pill:hover { border-color: var(--gold); }
     .pill.active {
-      background: var(--gold);
-      color: #161514;
-      border-color: var(--gold);
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #f8fafc;
+    }
+    body.light-theme .pill.active {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #0f172a;
     }
     .search-input {
       border: 1px solid var(--border);
@@ -444,13 +488,17 @@
     .shop-dates {
       font-size: 11.5px;
       color: var(--ink);
-      background: var(--gold-soft);
-      border: 1px solid rgba(189, 149, 89, 0.35);
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 8px;
       padding: 5px 9px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+    }
+    body.light-theme .shop-dates {
+      background: #f0f9ff;
+      border-color: #bae6fd;
     }
     .date-inputs-grid {
       display: grid;
@@ -480,12 +528,27 @@
     }
     .shop-note-box {
       font-size: 12px;
-      color: var(--amber);
-      background: var(--amber-bg);
-      border: 1px solid rgba(189, 149, 89, 0.35);
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.28);
       padding: 7px 10px;
       border-radius: 8px;
       white-space: pre-wrap;
+    }
+    body.light-theme .shop-note-box {
+      color: #92400e;
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+    .shop-custom-note {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.32);
+      color: #bae6fd;
+    }
+    body.light-theme .shop-custom-note {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1e3a8a;
     }
     .shop-sketch-preview {
       max-width: 100%;
@@ -683,8 +746,8 @@
           <h1>The ANGLE 控制室商舖資訊系統</h1>
           <p id="headerSubtitle">載入中...</p>
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:5px;">
-            <div id="liveSyncBadge" style="display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.12);color:#e2e8f0;">⏳ 正在檢查官網最新資料...</div>
-            <div id="viewCounterBox" class="no-print" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(189,149,89,0.16);border:1px solid rgba(189,149,89,0.45);color:#f5e6cc;font-weight:700;">👁️ 瀏覽次數：—</div>
+            <div id="liveSyncBadge" style="display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.28);color:#bae6fd;">⏳ 正在檢查官網最新資料...</div>
+            <div id="viewCounterBox" class="no-print" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(20,184,166,0.16);border:1px solid rgba(45,212,191,0.35);color:#99f6e4;font-weight:700;">👁️ 瀏覽次數：—</div>
           </div>
         </div>
       </div>
@@ -694,6 +757,10 @@
         <button class="btn btn-outline-light" onclick="window.print()">🖨️ 列印 / 匯出 PDF</button>
         <button id="btnTheme" class="btn btn-outline-light" onclick="toggleTheme()">☀️ 淺色</button>
         <a id="btnExcelLink" class="btn btn-light" href="#" target="_blank" rel="noopener">📊 開啟 Google Drive Excel</a>
+        <div class="hk-clock">
+          <div id="hkClockTime" class="hk-clock-time">--:--</div>
+          <div id="hkClockDate" class="hk-clock-date">香港時間</div>
+        </div>
       </div>
     </div>
   </header>
@@ -719,21 +786,21 @@
 
     <!-- Charts -->
     <section class="charts-grid">
-      <div class="panel">
+      <div class="panel panel-accent-amber">
         <div class="panel-header">
           <h2 class="panel-title">📈 各樓層舖位狀態分佈</h2>
           <div class="legend">
-            <span class="legend-item"><i class="dot" style="background:#0d9488"></i>營業中</span>
-            <span class="legend-item"><i class="dot" style="background:#bd9559"></i>試業中</span>
-            <span class="legend-item"><i class="dot" style="background:#2563eb"></i>即將開業</span>
-            <span class="legend-item"><i class="dot" style="background:#ff7475"></i>待確認</span>
-            <span class="legend-item"><i class="dot" style="background:#d1c4b9"></i>空置</span>
+            <span class="legend-item"><i class="dot" style="background:#14b8a6"></i>營業中</span>
+            <span class="legend-item"><i class="dot" style="background:#f59e0b"></i>試業中</span>
+            <span class="legend-item"><i class="dot" style="background:#38bdf8"></i>即將開業</span>
+            <span class="legend-item"><i class="dot" style="background:#f87171"></i>待確認</span>
+            <span class="legend-item"><i class="dot" style="background:#475569"></i>空置</span>
           </div>
         </div>
         <div id="floorChart"></div>
       </div>
 
-      <div class="panel">
+      <div class="panel panel-accent-cyan">
         <div class="panel-header">
           <h2 class="panel-title">🍩 整體出租及營業比例</h2>
         </div>
@@ -850,11 +917,11 @@
     };
 
     const STATUS_COLORS = {
-      '營業中': '#0d9488',
-      '試業中': '#bd9559',
-      '即將開業': '#2563eb',
-      '待確認': '#ff7475',
-      '空置': '#d1c4b9',
+      '營業中': '#14b8a6',
+      '試業中': '#f59e0b',
+      '即將開業': '#38bdf8',
+      '待確認': '#f87171',
+      '空置': '#475569',
     };
 
     const CATEGORY_ZH = {
@@ -918,6 +985,29 @@
       // Auto-sync live official website API on every page load / F5 refresh
       autoSyncOfficialOnLoad();
       loadViewCounter();
+      updateHKClock();
+      setInterval(updateHKClock, 15000);
+    }
+
+    function updateHKClock() {
+      const tEl = document.getElementById('hkClockTime');
+      const dEl = document.getElementById('hkClockDate');
+      if (!tEl || !dEl) return;
+      const now = new Date();
+      tEl.textContent = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Hong_Kong',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).format(now);
+      const dParts = new Intl.DateTimeFormat('zh-HK', {
+        timeZone: 'Asia/Hong_Kong',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        weekday: 'long',
+      }).format(now);
+      dEl.textContent = dParts;
     }
 
     async function loadViewCounter() {
@@ -1210,7 +1300,7 @@
             const w = (cnt / maxTotal) * availW;
             barsHtml += `<rect x="${x}" y="${y + 3}" width="${Math.max(w - 1, 2)}" height="18" rx="3" fill="${STATUS_COLORS[k]}"><title>${r.floor} ${k}: ${cnt}</title></rect>`;
             if (w > 18) {
-              barsHtml += `<text x="${x + w / 2}" y="${y + 16}" font-size="10" font-weight="700" fill="#161514" text-anchor="middle">${cnt}</text>`;
+              barsHtml += `<text x="${x + w / 2}" y="${y + 16}" font-size="10" font-weight="700" fill="${k === '空置' ? '#f1f5f9' : '#0b1120'}" text-anchor="middle">${cnt}</text>`;
             }
             x += w;
           }
@@ -1643,7 +1733,7 @@
               <div class="shop-hours">${escapeHtml(s.hours)}</div>
               ${s.note ? `<div class="shop-note-box">📋 ${escapeHtml(s.note)}</div>` : ''}
               ${(custom.text || custom.sketch) ? `
-                <div class="shop-note-box" style="background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a;">
+                <div class="shop-note-box shop-custom-note">
                   ${custom.text ? `<div>✍️ <strong>現場備註：</strong>${escapeHtml(custom.text)}</div>` : ''}
                   ${custom.sketch ? `<img class="shop-sketch-preview" src="${custom.sketch}" alt="手寫" />` : ''}
                 </div>
