@@ -422,8 +422,25 @@
       color: var(--muted);
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
     }
+    .phone-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.12s ease;
+    }
+    .phone-chip:hover { border-color: var(--gold); color: var(--gold); }
     .shop-dates {
       font-size: 11.5px;
       color: var(--ink);
@@ -615,6 +632,7 @@
       .charts-grid { grid-template-columns: 1.6fr 1fr; gap: 10px; }
       .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .shop-media { height: 80px; }
+      .phone-chip { border: none !important; background: transparent !important; padding: 0 !important; color: #111827 !important; }
     }
   </style>
 </head>
@@ -644,7 +662,10 @@
         <div class="brand-title">
           <h1>The ANGLE 控制室商舖資訊系統</h1>
           <p id="headerSubtitle">載入中...</p>
-          <div id="liveSyncBadge" style="display:inline-block;margin-top:4px;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.12);color:#e2e8f0;">⏳ 正在檢查官網最新資料...</div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:5px;">
+            <div id="liveSyncBadge" style="display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.12);color:#e2e8f0;">⏳ 正在檢查官網最新資料...</div>
+            <div id="viewCounterBox" class="no-print" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(189,149,89,0.16);border:1px solid rgba(189,149,89,0.45);color:#f5e6cc;font-weight:700;">👁️ 瀏覽次數：—</div>
+          </div>
         </div>
       </div>
       <div class="actions">
@@ -709,7 +730,9 @@
           <button class="pill" onclick="setMainTab('diffs', this)">📝 今次更新對照 (<span id="diffCountBadge">0</span>)</button>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button id="btnOpenNow" class="pill" onclick="toggleOpenNow()">🕒 此刻營業中</button>
           <input id="searchInput" class="search-input" type="text" placeholder="搜尋店名、舖號、電話、備註..." oninput="renderContent()" />
+          <button class="btn btn-light" onclick="resetFilters()" title="清除所有篩選條件">↺ 重置</button>
           <button id="btnViewMode" class="btn btn-light" onclick="toggleViewMode()">📋 切換表格視圖</button>
         </div>
       </div>
@@ -796,6 +819,7 @@
       floor: 'ALL',
       status: 'ALL',
       category: 'ALL',
+      openNowOnly: false,
       viewMode: 'cards', // 'cards' | 'table'
       modalKey: null,
       penColor: '#111827',
@@ -872,6 +896,27 @@
       renderAll();
       // Auto-sync live official website API on every page load / F5 refresh
       autoSyncOfficialOnLoad();
+      loadViewCounter();
+    }
+
+    async function loadViewCounter() {
+      const box = document.getElementById('viewCounterBox');
+      if (!box) return;
+      try {
+        const res = await fetch('https://api.visitorbadge.io/api/visitors?path=the-angle-cr-98k4m2-views');
+        if (!res.ok) throw new Error('counter error');
+        const txt = await res.text();
+        const m = txt.match(/VISITORS:\s*([\d,]+)/i);
+        if (m && m[1]) {
+          box.textContent = `👁️ 瀏覽次數：${m[1]}`;
+          return;
+        }
+        throw new Error('parse error');
+      } catch {
+        const nextLocal = (Number(localStorage.getItem('the_angle_local_views') || '0') || 0) + 1;
+        localStorage.setItem('the_angle_local_views', String(nextLocal));
+        box.textContent = `👁️ 本機瀏覽：${nextLocal}`;
+      }
     }
 
     function normalizeUnitKeyJS(raw) {
@@ -1257,6 +1302,102 @@
       renderContent();
     }
 
+    function toggleOpenNow() {
+      state.mainTab = 'shops';
+      state.openNowOnly = !state.openNowOnly;
+      document.getElementById('btnOpenNow').classList.toggle('active', state.openNowOnly);
+      renderContent();
+    }
+
+    function resetFilters() {
+      state.mainTab = 'shops';
+      state.floor = 'ALL';
+      state.status = 'ALL';
+      state.category = 'ALL';
+      state.openNowOnly = false;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('btnOpenNow').classList.remove('active');
+      document.querySelectorAll('#mainTabGroup .pill').forEach((b, idx) => b.classList.toggle('active', idx === 0));
+      document.getElementById('filterBar').style.display = 'flex';
+      document.getElementById('categoryFilterRow').style.display = 'flex';
+      renderKPIs();
+      renderFilters();
+      renderContent();
+    }
+
+    async function copyPhone(phone) {
+      const clean = String(phone || '').trim();
+      if (!clean || clean === '—') return;
+      try {
+        await navigator.clipboard.writeText(clean);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = clean;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      showToast(`📋 已複製電話：${clean}`, 'ok');
+    }
+
+    function renderPhoneHtml(phone) {
+      const p = String(phone || '—').trim() || '—';
+      if (/\d{4}/.test(p)) {
+        return `<button type="button" class="phone-chip" onclick="copyPhone('${escapeHtml(p)}')" title="點擊複製電話">📞 ${escapeHtml(p)}</button>`;
+      }
+      return `<span>📞 ${escapeHtml(p)}</span>`;
+    }
+
+    function isShopOpenNow(s) {
+      if (!s || (s.status !== '營業中' && s.status !== '試業中')) return false;
+      const hrs = String(s.hours || '').trim();
+      if (!hrs || hrs === '—' || hrs.includes('即將開業')) return false;
+      if (hrs.includes('24小時')) return true;
+
+      const hkParts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Hong_Kong',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).formatToParts(new Date());
+      const map = Object.fromEntries(hkParts.map(p => [p.type, p.value]));
+      const wk = map.weekday; // Mon, Tue, Wed, Thu, Fri, Sat, Sun
+      const nowMins = (Number(map.hour) % 24) * 60 + Number(map.minute);
+
+      const lines = hrs.split(/\n+/).map(l => l.trim()).filter(Boolean);
+      const isWeekend = wk === 'Sat' || wk === 'Sun';
+      const matchesDay = (line) => {
+        const l = line.toLowerCase();
+        if (wk === 'Sun' && (l.includes('sun') || l.includes('星期日') || l.includes('公眾假期'))) return true;
+        if (wk === 'Sat' && (l.includes('sat') || l.includes('星期六'))) return true;
+        if (!isWeekend && (l.includes('mon-fri') || l.includes('星期一至五') || l.includes('平日'))) return true;
+        if (wk !== 'Sun' && (l.includes('mon-sat') || l.includes('星期一至六'))) return true;
+        if (l.includes('mon-sun') || l.includes('星期一至日')) return true;
+        return false;
+      };
+
+      const targetLines = lines.filter(matchesDay);
+      const linesToCheck = targetLines.length ? targetLines : lines;
+      const timeRe = /(\d{1,2}):(\d{2})\s*[-–—]\s*(\d{1,2}):(\d{2})/g;
+
+      for (const line of linesToCheck) {
+        if ((line.includes('休息') || line.toLowerCase().includes('closed')) && targetLines.length) {
+          return false;
+        }
+        let m;
+        while ((m = timeRe.exec(line)) !== null) {
+          const start = Number(m[1]) * 60 + Number(m[2]);
+          let end = Number(m[3]) * 60 + Number(m[4]);
+          if (end <= start) end += 24 * 60;
+          const cur = nowMins < start && end > 24 * 60 ? nowMins + 24 * 60 : nowMins;
+          if (cur >= start && cur <= end) return true;
+        }
+      }
+      return false;
+    }
+
     function escapeHtml(s) {
       return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
@@ -1269,6 +1410,7 @@
         if (state.category === '__DINES__' && s.sourceType !== 'dines') return false;
         if (state.category === '__SHOPS__' && s.sourceType !== 'shops') return false;
         if (!['ALL', '__DINES__', '__SHOPS__'].includes(state.category) && s.category !== state.category) return false;
+        if (state.openNowOnly && !isShopOpenNow(s)) return false;
         if (q) {
           const custom = NOTES[s.id] || {};
           const dates = getShopDates(s);
@@ -1318,6 +1460,7 @@
         state.floor === 'ALL' ? '全部樓層' : state.floor,
         state.status === 'ALL' ? '全部狀態' : state.status,
         catLabel,
+        ...(state.openNowOnly ? ['此刻營業中'] : []),
       ].join(' · ');
       document.getElementById('printMetaLine').textContent =
         `列印時間：${new Date().toLocaleString('zh-HK')} ｜ 數據基準：${DATA.generatedAt} ｜ 篩選：${filterDesc}（共 ${list.length} 間）`;
@@ -1348,7 +1491,7 @@
                       <td>${escapeHtml(s.unit)}</td>
                       <td><span class="badge badge-${escapeHtml(s.status)}">${escapeHtml(s.status)}</span></td>
                       <td><strong>${escapeHtml(s.name)}</strong><div style="font-size:11px;color:var(--muted);">${escapeHtml(s.category)}</div></td>
-                      <td style="white-space:nowrap;">${escapeHtml(s.phone)}</td>
+                      <td style="white-space:nowrap;">${renderPhoneHtml(s.phone)}</td>
                       <td style="white-space:pre-line;min-width:140px;">${escapeHtml(s.hours)}</td>
                       <td style="white-space:nowrap;">${escapeHtml(dates.soft || '—')}</td>
                       <td style="white-space:nowrap;">${escapeHtml(dates.grand || '—')}</td>
@@ -1389,7 +1532,7 @@
               <h3 class="shop-name">${escapeHtml(s.name)}</h3>
               <div class="shop-meta">
                 <span>🏷️ ${escapeHtml(s.category)}</span>
-                <span>📞 ${escapeHtml(s.phone)}</span>
+                ${renderPhoneHtml(s.phone)}
               </div>
               ${(dates.soft || dates.grand) ? `
                 <div class="shop-dates">
