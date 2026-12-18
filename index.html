@@ -605,34 +605,54 @@
     }
 
     .print-only-header { display: none; }
+    .print-only-table { display: none; }
 
-    /* Print Styles */
+    /* Print Styles — Pure Text Excel Spreadsheet Report (No Shop Images) */
     @media print {
-      body { background: #fff !important; color: #111827 !important; font-size: 10.5pt; --ink: #111827; --muted: #4b5563; --surface: #fff; --surface-warm: #f9fafb; --border: #e5e7eb; }
-      .topbar, .toolbar, .no-print, .modal-backdrop, .toast { display: none !important; }
+      @page { size: A4 landscape; margin: 10mm; }
+      body { background: #fff !important; color: #111827 !important; font-size: 9pt; --ink: #111827; --muted: #4b5563; --surface: #fff; --surface-warm: #fff; --border: #9ca3af; }
+      .topbar, .toolbar, .no-print, .modal-backdrop, .toast, #kpiGrid, .charts-grid, #mainContent { display: none !important; }
       .print-only-header {
-        display: flex !important;
-        align-items: center;
-        justify-content: space-between;
+        display: block !important;
         border-bottom: 2px solid #111827;
-        padding-bottom: 10px;
-        margin-bottom: 14px;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
       }
-      .print-only-header img { height: 34px; }
+      .print-only-header img { display: none !important; }
       .container { padding: 0; max-width: 100%; }
-      .panel, .kpi-card, .global-memo-bar, .shop-card {
+      .global-memo-bar {
         box-shadow: none !important;
+        background: #fff !important;
+        border: 1px solid #9ca3af !important;
+        border-left: 4px solid #111827 !important;
+        color: #111827 !important;
+        padding: 8px 10px !important;
+        margin-bottom: 10px !important;
         break-inside: avoid;
       }
-      .table-wrap { box-shadow: none !important; overflow: visible !important; }
-      thead { display: table-header-group; }
-      tr { break-inside: avoid; }
-      .kpi-grid { grid-template-columns: repeat(7, 1fr); gap: 8px; }
-      .kpi-val { font-size: 18px; }
-      .charts-grid { grid-template-columns: 1.6fr 1fr; gap: 10px; }
-      .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .shop-media { height: 80px; }
-      .phone-chip { border: none !important; background: transparent !important; padding: 0 !important; color: #111827 !important; }
+      .global-memo-text { color: #111827 !important; font-size: 8.5pt; }
+      .print-only-table { display: block !important; }
+      .print-excel-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.2pt;
+        color: #111827;
+      }
+      .print-excel-table th, .print-excel-table td {
+        border: 1px solid #9ca3af;
+        padding: 4px 6px;
+        text-align: left;
+        vertical-align: top;
+        background: #fff !important;
+        color: #111827 !important;
+      }
+      .print-excel-table th {
+        background: #e5e7eb !important;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .print-excel-table thead { display: table-header-group; }
+      .print-excel-table tr { break-inside: avoid; }
     }
   </style>
 </head>
@@ -747,6 +767,7 @@
 
     <!-- Main Content -->
     <section id="mainContent"></section>
+    <section id="printTableSection" class="print-only-table"></section>
   </main>
 
   <!-- Note & Handwriting Modal -->
@@ -1421,10 +1442,88 @@
       });
     }
 
+    function renderPrintDiffTable(diffs) {
+      const el = document.getElementById('printTableSection');
+      if (!el) return;
+      document.getElementById('printMetaLine').textContent =
+        `列印時間：${new Date().toLocaleString('zh-HK')} ｜ 數據基準：${DATA.generatedAt} ｜ 今次更新對照（共 ${diffs.length} 項）`;
+      if (!diffs.length) {
+        el.innerHTML = '<p>今次同步未有變動紀錄。</p>';
+        return;
+      }
+      el.innerHTML = `
+        <table class="print-excel-table">
+          <thead>
+            <tr><th>樓層</th><th>舖號</th><th>商戶名稱</th><th>更新項目摘要</th><th>更新前</th><th>更新後</th><th>日期</th></tr>
+          </thead>
+          <tbody>
+            ${diffs.map(d => `
+              <tr>
+                <td><strong>${escapeHtml(d.floor)}</strong></td>
+                <td>${escapeHtml(d.unit)}</td>
+                <td><strong>${escapeHtml(d.name)}</strong></td>
+                <td>${escapeHtml(d.summary)}</td>
+                <td>${escapeHtml(d.before)}</td>
+                <td>${escapeHtml(d.after)}</td>
+                <td style="white-space:nowrap;">${escapeHtml(d.date)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderPrintShopTable(list) {
+      const el = document.getElementById('printTableSection');
+      if (!el) return;
+      if (!list.length) {
+        el.innerHTML = '<p>找不到符合條件的店舖。</p>';
+        return;
+      }
+      el.innerHTML = `
+        <table class="print-excel-table">
+          <thead>
+            <tr>
+              <th>樓層</th><th>舖號</th><th>營業狀態</th><th>分類</th><th>商戶名稱</th><th>電話</th><th>營業時間</th><th>試業日期</th><th>正式開業日期</th><th>備註</th><th>更新日期</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(s => {
+              const custom = NOTES[s.id] || {};
+              const dates = getShopDates(s);
+              const combinedNotes = [
+                s.note || '',
+                custom.text ? `現場備註：${custom.text}` : ''
+              ].filter(Boolean).join('\n');
+              return `
+                <tr>
+                  <td><strong>${escapeHtml(s.floor)}</strong></td>
+                  <td style="white-space:nowrap;">${escapeHtml(s.unit)}</td>
+                  <td style="white-space:nowrap;">${escapeHtml(s.status)}</td>
+                  <td>${escapeHtml(s.category)}</td>
+                  <td><strong>${escapeHtml(s.name)}</strong></td>
+                  <td style="white-space:nowrap;">${escapeHtml(s.phone)}</td>
+                  <td style="white-space:pre-line;">${escapeHtml(s.hours)}</td>
+                  <td style="white-space:nowrap;">${escapeHtml(dates.soft || '—')}</td>
+                  <td style="white-space:nowrap;">${escapeHtml(dates.grand || '—')}</td>
+                  <td style="white-space:pre-line;">
+                    ${escapeHtml(combinedNotes || '—')}
+                    ${custom.sketch ? `<br><img class="shop-sketch-preview" src="${custom.sketch}" alt="手寫" />` : ''}
+                  </td>
+                  <td style="white-space:nowrap;">${escapeHtml(s.updatedDate || '—')}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
     function renderContent() {
       const container = document.getElementById('mainContent');
       if (state.mainTab === 'diffs') {
         const diffs = DATA.diffs || [];
+        renderPrintDiffTable(diffs);
         if (!diffs.length) {
           container.innerHTML = `<div class="panel">今次同步未有變動紀錄。</div>`;
           return;
@@ -1464,6 +1563,7 @@
       ].join(' · ');
       document.getElementById('printMetaLine').textContent =
         `列印時間：${new Date().toLocaleString('zh-HK')} ｜ 數據基準：${DATA.generatedAt} ｜ 篩選：${filterDesc}（共 ${list.length} 間）`;
+      renderPrintShopTable(list);
 
       if (!list.length) {
         container.innerHTML = `<div class="panel">找不到符合條件的店舖。</div>`;
