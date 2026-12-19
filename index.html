@@ -102,14 +102,16 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .brand {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
     }
+    .brand-title { min-width: 0; }
     .brand-logo-box {
       background: #ffffff;
       padding: 6px 12px;
@@ -2364,6 +2366,12 @@
       fpRuntime.pathLookup = new Map();
       fpRuntime.shopToSvgIds = new Map();
 
+      // Make decorative layers (icons, lift pins, base labels) click-through so shops underneath (e.g. G36) stay clickable
+      ['icons', 'shop_number', 'base', 'Road'].forEach(layerId => {
+        const layerEl = viewportG.querySelector(`#${layerId}`);
+        if (layerEl) layerEl.setAttribute('pointer-events', 'none');
+      });
+
       // Match #map-shop paths to dashboard shops
       const mapShopG = viewportG.querySelector('#map-shop');
       const paths = mapShopG ? Array.from(mapShopG.querySelectorAll('[id]')) : [];
@@ -2426,7 +2434,9 @@
         }
       }
 
-      // Create overlay container above #shop_number
+      // Re-append overlays above #icons so logos/names stay visible; keep icons click-through
+      const origIconsG = viewportG.querySelector('#icons');
+      if (origIconsG) origIconsG.style.opacity = '0.88';
       const overlayG = document.createElementNS(SVG_NS, 'g');
       overlayG.setAttribute('id', 'cr-shop-overlays');
       overlayG.setAttribute('pointer-events', 'none');
