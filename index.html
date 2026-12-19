@@ -39,8 +39,8 @@
       --toast-info-fg: #bae6fd;
       --shadow: 0 4px 16px rgba(2, 6, 23, 0.45);
       --radius: 14px;
-      --map-canvas-bg: #172133;
-      --map-grid-dot: rgba(148, 163, 184, 0.12);
+      --map-canvas-bg: #f4f1ec;
+      --map-grid-dot: rgba(100, 116, 139, 0.14);
     }
 
     body.light-theme {
@@ -2128,42 +2128,44 @@
     }
 
     function getUnitFillStyle(shops, isHighlighted, isDimmed) {
-      const isLight = document.body.classList.contains('light-theme');
+      // Always render soft architectural pastels on the crisp light map board so
+      // dark-mode UI never puts muddy dark polygons over the white floor plate or hides street labels.
       if (isHighlighted) {
-        return { fill: isLight ? '#fde047' : '#f59e0b', stroke: '#ea580c', strokeWidth: 4.5, opacity: 1 };
+        return { fill: '#fde047', stroke: '#ea580c', strokeWidth: 4.5, opacity: 1 };
       }
       if (!shops || !shops.length) {
         return {
-          fill: isLight ? '#ede9e3' : '#263348',
-          stroke: isLight ? '#d6cfc5' : '#3b4c68',
+          fill: '#ede9e3',
+          stroke: '#d6cfc5',
           strokeWidth: 1.5,
-          opacity: isDimmed ? 0.35 : 0.72,
+          opacity: isDimmed ? 0.35 : 0.78,
         };
       }
       const primary = shops[0];
       const anyOpenNow = shops.some(isShopOpenNow);
-      let fill, stroke;
+      let fill, stroke, strokeWidth = 2.2;
       if (primary.status === '空置') {
-        fill = isLight ? '#e2e8f0' : '#253247';
-        stroke = isLight ? '#94a3b8' : '#475569';
+        fill = '#e2e8f0';
+        stroke = '#94a3b8';
+        strokeWidth = 1.8;
       } else if (primary.status === '即將開業') {
-        fill = isLight ? '#dbeafe' : '#1e3a5f';
-        stroke = '#38bdf8';
+        fill = '#dbeafe';
+        stroke = '#2563eb';
       } else if (primary.status === '待確認') {
-        fill = isLight ? '#ffe4e6' : '#4c1d2c';
-        stroke = '#f87171';
+        fill = '#ffe4e6';
+        stroke = '#e11d48';
       } else if (primary.status === '試業中') {
-        fill = isLight ? '#fef3c7' : '#453415';
-        stroke = '#f59e0b';
+        fill = '#fef3c7';
+        stroke = '#d97706';
       } else if (anyOpenNow) {
-        fill = isLight ? '#ccfbf1' : '#12403f';
-        stroke = '#14b8a6';
+        fill = '#ccfbf1';
+        stroke = '#0d9488';
       } else {
         // 營業中但現已休息
-        fill = isLight ? '#e0f2fe' : '#1d314a';
-        stroke = isLight ? '#64748b' : '#64748b';
+        fill = '#e0f2fe';
+        stroke = '#0284c7';
       }
-      return { fill, stroke, strokeWidth: 2.2, opacity: isDimmed ? 0.25 : 1 };
+      return { fill, stroke, strokeWidth, opacity: isDimmed ? 0.25 : 1 };
     }
 
     function setMapFloor(fl, selectedShopIds = null) {
@@ -2283,11 +2285,11 @@
                 </div>
               </div>
               <div class="fp-legend-row">
-                <span><i class="fp-swatch" style="background:#ccfbf1;border-color:#14b8a6;"></i> 此刻營業中</span>
-                <span><i class="fp-swatch" style="background:#e0f2fe;border-color:#64748b;"></i> 營業中（現已休息）</span>
-                <span><i class="fp-swatch" style="background:#fef3c7;border-color:#f59e0b;"></i> 試業中</span>
-                <span><i class="fp-swatch" style="background:#dbeafe;border-color:#38bdf8;"></i> 即將開業</span>
-                <span><i class="fp-swatch" style="background:#ffe4e6;border-color:#f87171;"></i> 待確認</span>
+                <span><i class="fp-swatch" style="background:#ccfbf1;border-color:#0d9488;"></i> 此刻營業中</span>
+                <span><i class="fp-swatch" style="background:#e0f2fe;border-color:#0284c7;"></i> 營業中（現已休息）</span>
+                <span><i class="fp-swatch" style="background:#fef3c7;border-color:#d97706;"></i> 試業中</span>
+                <span><i class="fp-swatch" style="background:#dbeafe;border-color:#2563eb;"></i> 即將開業</span>
+                <span><i class="fp-swatch" style="background:#ffe4e6;border-color:#e11d48;"></i> 待確認</span>
                 <span><i class="fp-swatch" style="background:#e2e8f0;border-color:#94a3b8;"></i> 空置</span>
                 <span><i class="fp-swatch" style="background:#fde047;border-color:#ea580c;"></i> 搜尋／選定高亮</span>
               </div>
@@ -2487,7 +2489,6 @@
       if (origNumG) origNumG.style.opacity = '0';
 
       const isCompact = state.mapLabelMode === 'compact';
-      const isLight = document.body.classList.contains('light-theme');
       const svgEl = fpRuntime.svgEl;
       let defs = svgEl.querySelector('#cr-fp-defs');
       if (!defs) {
@@ -2514,7 +2515,7 @@
           txt.setAttribute('text-anchor', 'middle');
           txt.setAttribute('font-size', Math.max(10, Math.min(14, Math.min(bw, bh) * 0.22)).toFixed(1));
           txt.setAttribute('font-weight', '700');
-          txt.setAttribute('fill', isLight ? '#64748b' : '#94a3b8');
+          txt.setAttribute('fill', '#475569');
           txt.textContent = shops.map(s => s.unit).join(' / ');
           overlayG.appendChild(txt);
           continue;
@@ -2598,7 +2599,7 @@
           pRect.setAttribute('width', pillW);
           pRect.setAttribute('height', pillH);
           pRect.setAttribute('rx', pillH / 2);
-          pRect.setAttribute('fill', isLight ? 'rgba(15,23,42,0.86)' : 'rgba(9,14,26,0.92)');
+          pRect.setAttribute('fill', 'rgba(15,23,42,0.88)');
           pRect.setAttribute('stroke', 'rgba(255,255,255,0.28)');
           pRect.setAttribute('stroke-width', '0.8');
           g.appendChild(pRect);
