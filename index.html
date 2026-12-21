@@ -14,13 +14,12 @@
       --surface-warm: #162235;
       --ink: #f1f5f9;
       --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.2);
+      --border: rgba(148, 163, 184, 0.18);
       --taupe: #64748b;
       --taupe-soft: #334155;
-      --navy: #e2e8f0;
+      --navy: #0f172a;
       --gold: #38bdf8;
-      --gold-soft: rgba(56, 189, 248, 0.14);
-      --amber-accent: #f59e0b;
+      --gold-soft: rgba(56, 189, 248, 0.12);
       --coral: #f87171;
       --green: #2dd4bf;
       --green-bg: rgba(20, 184, 166, 0.16);
@@ -39,8 +38,6 @@
       --toast-info-fg: #bae6fd;
       --shadow: 0 4px 16px rgba(2, 6, 23, 0.45);
       --radius: 14px;
-      --map-canvas-bg: #f4f1ec;
-      --map-grid-dot: rgba(100, 116, 139, 0.14);
     }
 
     body.light-theme {
@@ -69,8 +66,6 @@
       --toast-err-fg: #991b1b;
       --toast-info-fg: #1e40af;
       --shadow: 0 2px 6px rgba(15, 23, 42, 0.05), 0 8px 20px rgba(15, 23, 42, 0.06);
-      --map-canvas-bg: #f8f6f2;
-      --map-grid-dot: rgba(100, 116, 139, 0.12);
     }
 
     * { box-sizing: border-box; }
@@ -79,185 +74,138 @@
       font-family: "Microsoft JhengHei", "PingFang HK", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg-grad);
       color: var(--ink);
-      line-height: 1.45;
+      line-height: 1.5;
       min-height: 100vh;
     }
 
-    /* Header */
+    /* Header — Midnight Navy Control Room Glass */
     .topbar {
-      background: rgba(11, 17, 32, 0.95);
+      background: rgba(11, 17, 32, 0.94);
       backdrop-filter: blur(10px);
       color: #f8fafc;
-      padding: 10px 18px;
+      padding: 15px 26px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.16);
       position: sticky;
       top: 0;
       z-index: 40;
       box-shadow: 0 4px 24px rgba(2, 6, 23, 0.55);
     }
+    .hk-clock {
+      text-align: right;
+      line-height: 1.15;
+      padding-left: 10px;
+      border-left: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .hk-clock-time {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+    }
+    .hk-clock-date {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
     .topbar-inner {
-      max-width: 1560px;
+      max-width: 1440px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 16px;
     }
     .brand {
       display: flex;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
+      gap: 16px;
     }
-    .brand-title { min-width: 0; }
     .brand-logo-box {
       background: #ffffff;
-      padding: 6px 12px;
-      border-radius: 9px;
+      padding: 8px 14px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
-    .brand-logo-box img { height: 26px; width: auto; display: block; }
-    .brand-divider { width: 1px; height: 20px; background: #d1d5db; }
-    .brand-title h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: 0.2px; }
-    .brand-title p { margin: 1px 0 0; font-size: 11px; color: #cbd5e1; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .hk-clock {
-      text-align: right;
-      line-height: 1.1;
-      padding-left: 10px;
-      border-left: 1px solid rgba(148, 163, 184, 0.22);
+    .brand-logo-box img {
+      height: 32px;
+      width: auto;
+      display: block;
     }
-    .hk-clock-time {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: #f8fafc;
-      font-variant-numeric: tabular-nums;
+    .brand-divider {
+      width: 1px;
+      height: 24px;
+      background: #d1d5db;
     }
-    .hk-clock-date { font-size: 10.5px; color: #94a3b8; margin-top: 2px; white-space: nowrap; }
-
+    .brand-title h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .brand-title p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
     .btn {
       border: 1px solid transparent;
-      border-radius: 9px;
-      padding: 7px 12px;
-      font-size: 12.5px;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 7px;
       text-decoration: none;
-      transition: all 0.14s ease;
+      transition: all 0.15s ease;
       font-family: inherit;
-      white-space: nowrap;
     }
-    .btn-gold { background: #f8fafc; color: #0f172a; border-color: #f8fafc; }
+    .btn-gold {
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #f8fafc;
+    }
     .btn-gold:hover { background: #e2e8f0; transform: translateY(-1px); }
     .btn-gold:disabled { opacity: 0.6; cursor: wait; transform: none; }
-    .btn-outline-light { background: #162235; color: #e2e8f0; border-color: rgba(148, 163, 184, 0.24); }
+    .btn-outline-light {
+      background: #162235;
+      color: #e2e8f0;
+      border-color: rgba(148, 163, 184, 0.24);
+    }
     .btn-outline-light:hover { background: #1e2d45; border-color: rgba(148, 163, 184, 0.42); }
-    .btn-light { background: var(--surface-warm); color: var(--ink); border-color: var(--border); }
-    .btn-light:hover { background: var(--border); }
-    .btn-accent {
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--gold);
-      border-color: rgba(56, 189, 248, 0.38);
-    }
-    .btn-accent:hover { background: rgba(56, 189, 248, 0.28); }
-    .btn-sm { padding: 4px 9px; font-size: 11.5px; border-radius: 7px; }
-
-    /* Container & 2-Column Workspace */
-    .container {
-      max-width: 1560px;
-      margin: 0 auto;
-      padding: 14px 18px 40px;
-    }
-    .workspace-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 310px;
-      gap: 16px;
-      align-items: start;
-    }
-    .workspace-grid.aside-collapsed {
-      grid-template-columns: minmax(0, 1fr) 44px;
-    }
-    .workspace-main { min-width: 0; }
-    .workspace-aside {
-      min-width: 0;
-      position: sticky;
-      top: 76px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .aside-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 2px solid var(--amber-accent);
-      border-radius: 12px;
-      padding: 8px 10px;
-      box-shadow: var(--shadow);
-    }
-    .aside-header-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      overflow: hidden;
-    }
-    .aside-body {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .workspace-grid.aside-collapsed .aside-header {
-      padding: 8px 6px;
-      justify-content: center;
-      flex-direction: column;
-    }
-    .workspace-grid.aside-collapsed .aside-header-title span { display: none; }
-    .workspace-grid.aside-collapsed .aside-body { display: none; }
-    .aside-toggle-btn {
-      border: 1px solid var(--border);
+    .btn-light {
       background: var(--surface-warm);
       color: var(--ink);
-      border-radius: 7px;
-      padding: 3px 7px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      white-space: nowrap;
+      border-color: var(--border);
     }
-    .aside-toggle-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-light:hover { background: var(--border); }
 
-    @media (max-width: 1120px) {
-      .workspace-grid,
-      .workspace-grid.aside-collapsed {
-        grid-template-columns: 1fr;
-      }
-      .workspace-aside { position: static; }
-      .workspace-grid.aside-collapsed .aside-body { display: none; }
-      .workspace-grid.aside-collapsed .aside-header { flex-direction: row; justify-content: space-between; padding: 8px 12px; }
-      .workspace-grid.aside-collapsed .aside-header-title span { display: inline; }
+    /* Container */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 22px 24px 48px;
     }
 
     /* Toast */
     .toast {
       display: none;
-      margin-bottom: 12px;
-      padding: 10px 14px;
+      margin-bottom: 16px;
+      padding: 12px 16px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
@@ -268,81 +216,80 @@
     .toast.err { background: var(--red-bg); color: var(--toast-err-fg); border-color: rgba(248, 113, 113, 0.35); }
     .toast.info { background: var(--blue-bg); color: var(--toast-info-fg); border-color: rgba(56, 189, 248, 0.35); }
 
-    /* Compact Right-Side Analytics Panels */
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card:hover { transform: translateY(-2px); border-color: rgba(148, 163, 184, 0.45); }
+    .kpi-card.active {
+      border: 1.5px solid #cbd5e1;
+      background: #162338;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.16);
+    }
+    body.light-theme .kpi-card.active {
+      border: 1.5px solid var(--gold);
+      background: var(--gold-soft);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 28px; font-weight: 800; margin-top: 4px; letter-spacing: -0.5px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .kpi-bar { position: absolute; left: 0; right: 0; top: 0; height: 2.5px; }
+
+    /* Charts Row */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 980px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 13px;
+      padding: 18px 20px;
       box-shadow: var(--shadow);
     }
     .panel-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
       gap: 8px;
     }
-    .panel-title { font-size: 12.5px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 5px; }
-    .panel-accent-amber { border-top: 2px solid #f59e0b; }
-    .panel-accent-cyan { border-top: 2px solid #38bdf8; }
-    .legend { display: flex; flex-wrap: wrap; gap: 7px; font-size: 10.5px; color: var(--muted); }
-    .legend-item { display: inline-flex; align-items: center; gap: 4px; }
-    .dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
-
-    .kpi-grid-compact {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px;
-    }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.12s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    .kpi-card:hover { transform: translateY(-1px); border-color: rgba(148, 163, 184, 0.45); }
-    .kpi-card.active {
-      border: 1.5px solid #cbd5e1;
-      background: #162338;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.16);
-    }
-    body.light-theme .kpi-card.active {
-      border: 1.5px solid var(--gold);
-      background: var(--gold-soft);
-    }
-    .kpi-card.kpi-span-2 { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 7px 11px; }
-    .kpi-label { font-size: 10.5px; color: var(--muted); font-weight: 600; }
-    .kpi-val { font-size: 19px; font-weight: 800; margin-top: 1px; letter-spacing: -0.3px; line-height: 1.15; }
-    .kpi-card.kpi-span-2 .kpi-val { font-size: 18px; margin-top: 0; }
-    .kpi-sub { font-size: 9.5px; color: var(--muted); margin-top: 1px; }
-    .kpi-bar { position: absolute; left: 0; right: 0; top: 0; height: 2px; }
-
-    .floor-bar-row {
-      display: grid;
-      grid-template-columns: 36px 1fr 24px;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 4px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background 0.12s ease;
-    }
-    .floor-bar-row:hover { background: var(--surface-warm); }
-    .floor-bar-track {
+    .legend {
       display: flex;
-      height: 12px;
-      border-radius: 4px;
-      overflow: hidden;
-      background: rgba(148, 163, 184, 0.12);
-      gap: 1px;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
     }
-    .floor-bar-seg { height: 100%; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
     /* Global Handwritten Board Preview */
     .global-memo-bar {
@@ -350,164 +297,87 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--gold);
       border-radius: var(--radius);
-      padding: 10px 14px;
-      margin-bottom: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
       box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .global-memo-content { flex: 1; min-width: 240px; }
+    .global-memo-content h3 { margin: 0 0 4px; font-size: 14px; }
+    .global-memo-text { font-size: 13px; color: var(--ink); white-space: pre-wrap; }
+    .global-memo-sketch { max-height: 76px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #fff; }
+
+    /* Tabs & Filters */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid rgba(248, 113, 113, 0.75);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel-accent-amber { border-top: 2px solid #f59e0b; }
+    .panel-accent-cyan { border-top: 2px solid #38bdf8; }
+    .toolbar-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
-    .global-memo-content { flex: 1; min-width: 220px; }
-    .global-memo-content h3 { margin: 0 0 2px; font-size: 13px; }
-    .global-memo-text { font-size: 12.5px; color: var(--ink); white-space: pre-wrap; }
-    .global-memo-sketch { max-height: 64px; border: 1px dashed #cbd5e1; border-radius: 7px; background: #fff; }
-
-    /* Top-Left Prominent Search Hero + Toolbar */
-    .toolbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 13px 15px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .search-hero-box {
+    .pill-group {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      padding: 10px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(245, 158, 11, 0.10) 100%);
-      border: 1.5px solid rgba(56, 189, 248, 0.48);
-    }
-    body.light-theme .search-hero-box {
-      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 100%);
-      border-color: #0284c7;
-    }
-    .search-field-wrap {
-      position: relative;
-      flex: 1;
-      min-width: 250px;
-      display: flex;
-      align-items: center;
-    }
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      font-size: 18px;
-      pointer-events: none;
-      opacity: 0.9;
-    }
-    .search-input {
-      width: 100%;
-      height: 48px;
-      border: 1.5px solid rgba(56, 189, 248, 0.45);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 11px;
-      padding: 0 42px 0 44px;
-      font-size: 16px;
-      font-weight: 600;
-      font-family: inherit;
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.14);
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .search-input::placeholder { color: var(--muted); font-weight: 400; font-size: 14.5px; }
-    .search-input:focus {
-      outline: none;
-      border-color: #fbbf24;
-      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
-    }
-    .search-clear-btn {
-      position: absolute;
-      right: 10px;
-      width: 26px;
-      height: 26px;
-      border: none;
-      border-radius: 50%;
-      background: rgba(148, 163, 184, 0.24);
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-    .search-clear-btn.show { display: inline-flex; }
-    .search-clear-btn:hover { background: rgba(248, 113, 113, 0.45); color: #fff; }
-    .search-kbd-hint {
-      font-size: 10.5px;
-      color: var(--muted);
-      margin-top: 2px;
-      padding-left: 4px;
-    }
-    .search-kbd-hint kbd {
-      background: var(--surface-warm);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0 5px;
-      font-size: 10px;
-      font-family: inherit;
-    }
-    .hero-btn-open {
-      height: 44px;
-      padding: 0 14px;
-      font-size: 13px;
-      font-weight: 700;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
       gap: 6px;
-      border: 1.5px solid rgba(20, 184, 166, 0.45);
-      background: rgba(20, 184, 166, 0.14);
-      color: var(--green);
-      cursor: pointer;
-      font-family: inherit;
-      white-space: nowrap;
-      transition: all 0.13s;
     }
-    .hero-btn-open:hover { background: rgba(20, 184, 166, 0.26); }
-    .hero-btn-open.active { background: #14b8a6; color: #052e2b; border-color: #2dd4bf; }
-
-    .toolbar-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .pill-group { display: flex; flex-wrap: wrap; gap: 5px; }
     .pill {
       border: 1px solid var(--border);
       background: var(--surface-warm);
       color: var(--ink);
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.12s;
       font-family: inherit;
-      white-space: nowrap;
     }
     .pill:hover { border-color: var(--gold); }
-    .pill.active { background: #f8fafc; color: #0f172a; border-color: #f8fafc; }
-    body.light-theme .pill.active { background: #0f172a; color: #f8fafc; border-color: #0f172a; }
-    .main-tab-pill { padding: 7px 14px; font-size: 13px; font-weight: 700; }
-    .result-meta-text { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .pill.active {
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #f8fafc;
+    }
+    body.light-theme .pill.active {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #0f172a;
+    }
+    .search-input {
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13px;
+      min-width: 240px;
+      font-family: inherit;
+    }
+    .search-input:focus { outline: 2px solid var(--gold); border-color: transparent; }
 
     /* Status Badges */
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 2.5px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
@@ -518,29 +388,41 @@
     .badge-即將開業 { background: var(--blue-bg); color: var(--blue); }
     .badge-待確認 { background: var(--purple-bg); color: var(--purple); }
     .badge-空置 { background: var(--slate-bg); color: var(--slate); }
-
-    .open-state-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
+    .badge-thepoint {
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
     }
-    .open-state-open { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.35); }
-    body.light-theme .open-state-open { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
-    .open-state-closed { background: rgba(248, 113, 113, 0.16); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.32); }
-    body.light-theme .open-state-closed { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
-    .open-state-soon { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(56, 189, 248, 0.32); }
-    .open-state-trial { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35); }
+    body.light-theme .badge-thepoint {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+    .pill-thepoint {
+      border-color: rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+    }
+    .pill-thepoint.active {
+      background: #f59e0b;
+      color: #0f172a;
+      border-color: #fbbf24;
+    }
+    body.light-theme .pill-thepoint {
+      border-color: #f59e0b;
+      color: #92400e;
+      background: #fffbeb;
+    }
+    body.light-theme .pill-thepoint.active {
+      background: #f59e0b;
+      color: #0f172a;
+      border-color: #d97706;
+    }
 
-    /* Shop Cards — Frontline Phone & Hours First */
+    /* Shop Cards */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
     }
     .shop-card {
       background: var(--surface);
@@ -550,339 +432,171 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      transition: transform 0.14s ease, border-color 0.14s ease;
+      transition: transform 0.15s ease;
     }
-    .shop-card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.55); }
-    .shop-card-head {
-      padding: 12px 13px 10px;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-warm);
-    }
-    .shop-logo-box {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
-      background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.1);
+    .shop-card:hover { transform: translateY(-2px); border-color: #cbd5e1; }
+    .shop-media {
+      height: 132px;
+      background: linear-gradient(135deg, var(--surface-warm) 0%, var(--border) 100%);
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      border-bottom: 1px solid var(--border);
     }
-    .shop-logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
-    .shop-logo-fallback {
+    .shop-media img.thumb {
       width: 100%;
       height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
-      color: #475569;
-      background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+      object-fit: cover;
     }
-    .shop-head-info { flex: 1; min-width: 0; }
-    .shop-head-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 4px; }
-    .unit-tag {
-      background: #0f172a;
-      color: #f8fafc;
+    .shop-logo-float {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      object-fit: contain;
+    }
+    .shop-unit-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(17, 24, 39, 0.85);
+      color: #fff;
       font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      white-space: nowrap;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      backdrop-filter: blur(4px);
     }
-    body.light-theme .unit-tag { background: #1e293b; color: #fff; }
-    .shop-name {
-      font-size: 15.5px;
-      font-weight: 800;
-      margin: 0;
-      line-height: 1.25;
-      word-break: break-word;
+    .shop-status-float {
+      position: absolute;
+      top: 10px;
+      right: 10px;
     }
-    .shop-cat-line { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .shop-body {
-      padding: 11px 13px;
+      padding: 14px 16px;
       flex: 1;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .phone-row {
+    .shop-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .shop-meta {
+      font-size: 12px;
+      color: var(--muted);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
     .phone-chip {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      border: 1.5px solid rgba(56, 189, 248, 0.45);
-      background: rgba(56, 189, 248, 0.12);
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
       color: var(--ink);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11.5px;
+      font-weight: 600;
       cursor: pointer;
       font-family: inherit;
-      font-variant-numeric: tabular-nums;
-      transition: all 0.12s ease;
+      transition: border-color 0.12s ease;
     }
-    .phone-chip:hover { background: rgba(56, 189, 248, 0.25); border-color: var(--gold); }
-    .phone-chip.phone-chip-lg { font-size: 18px; padding: 7px 14px; border-radius: 10px; }
-    .tel-link-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 5px 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-warm);
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .tel-link-btn:hover { border-color: var(--green); color: var(--green); }
-    .phone-none { font-size: 12.5px; color: var(--muted); }
-
-    .shop-hours-box {
-      background: var(--surface-warm);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 10px;
-    }
-    .shop-hours-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .shop-hours-text {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-      white-space: pre-line;
-      line-height: 1.4;
-    }
+    .phone-chip:hover { border-color: var(--gold); color: var(--gold); }
     .shop-dates {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--ink);
       background: rgba(56, 189, 248, 0.08);
       border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 8px;
-      padding: 4px 8px;
+      padding: 5px 9px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
+    body.light-theme .shop-dates {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+    .date-inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .date-inputs-grid input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      margin-top: 4px;
+      font-family: inherit;
+    }
+    .shop-hours {
+      font-size: 12.5px;
+      color: var(--ink);
+      background: var(--surface-warm);
+      padding: 8px 10px;
+      border-radius: 8px;
+      white-space: pre-line;
+      border: 1px solid var(--border);
+    }
     .shop-note-box {
-      font-size: 11.5px;
+      font-size: 12px;
       color: #fcd34d;
       background: rgba(245, 158, 11, 0.1);
       border: 1px solid rgba(245, 158, 11, 0.28);
-      padding: 6px 9px;
+      padding: 7px 10px;
       border-radius: 8px;
       white-space: pre-wrap;
     }
-    body.light-theme .shop-note-box { color: #92400e; background: #fffbeb; border-color: #fde68a; }
+    body.light-theme .shop-note-box {
+      color: #92400e;
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
     .shop-custom-note {
       background: rgba(56, 189, 248, 0.12);
       border-color: rgba(56, 189, 248, 0.32);
       color: #bae6fd;
     }
-    body.light-theme .shop-custom-note { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+    body.light-theme .shop-custom-note {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1e3a8a;
+    }
     .shop-sketch-preview {
       max-width: 100%;
-      max-height: 66px;
+      max-height: 70px;
       border: 1px dashed #d1d5db;
       border-radius: 6px;
       background: #fff;
       margin-top: 4px;
     }
     .shop-footer {
-      padding: 8px 13px;
+      padding: 10px 16px;
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
       font-size: 11px;
       color: var(--muted);
       background: var(--surface-warm);
-    }
-    .shop-footer-btns { display: flex; gap: 6px; }
-
-    /* Interactive Floor Plan Section */
-    .fp-shell {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .fp-controls {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-warm);
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .fp-controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .fp-search-hits {
-      display: none;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 7px 12px;
-      background: rgba(245, 158, 11, 0.14);
-      border-bottom: 1px solid rgba(245, 158, 11, 0.35);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--amber);
-    }
-    .fp-search-hits.show { display: flex; }
-    .fp-stage {
-      position: relative;
-      height: 600px;
-      background-color: var(--map-canvas-bg);
-      background-image: radial-gradient(var(--map-grid-dot) 1px, transparent 1px);
-      background-size: 18px 18px;
-      overflow: hidden;
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
-    }
-    .fp-stage.dragging { cursor: grabbing; }
-    .fp-stage svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .fp-zoom-badge {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      background: rgba(15, 23, 42, 0.8);
-      color: #f8fafc;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      pointer-events: none;
-      font-variant-numeric: tabular-nums;
-    }
-    .fp-hint-badge {
-      position: absolute;
-      left: 12px;
-      bottom: 12px;
-      background: rgba(15, 23, 42, 0.72);
-      color: #e2e8f0;
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      pointer-events: none;
-    }
-    .fp-tooltip {
-      position: fixed;
-      z-index: 90;
-      pointer-events: none;
-      display: none;
-      max-width: 290px;
-      background: rgba(15, 23, 42, 0.96);
-      color: #f8fafc;
-      border: 1px solid rgba(56, 189, 248, 0.48);
-      border-radius: 10px;
-      padding: 9px 11px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      font-size: 12px;
-    }
-    .fp-tooltip.show { display: block; }
-    .fp-selected-wrap {
-      padding: 13px 14px;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-    }
-    .fp-selected-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 12px;
-    }
-    .fp-quick-card {
-      border: 1.5px solid rgba(56, 189, 248, 0.42);
-      border-radius: 12px;
-      background: var(--surface-warm);
-      padding: 12px 14px;
-      display: flex;
-      gap: 13px;
-      align-items: flex-start;
-    }
-    .fp-quick-logo {
-      width: 68px;
-      height: 68px;
-      border-radius: 12px;
-      background: #fff;
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      overflow: hidden;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
-    }
-    .fp-quick-logo img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
-    .fp-extra-bar {
-      padding: 10px 14px;
-      border-top: 1px dashed var(--border);
-      background: var(--surface-warm);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-    }
-    .fp-unit-path {
-      transition: filter 0.12s ease, opacity 0.12s ease;
-    }
-    .fp-unit-path:hover { filter: brightness(1.08) saturate(1.18); }
-    @keyframes fpPulse {
-      0%, 100% { stroke-width: 5px; }
-      50% { stroke-width: 8px; }
-    }
-    .fp-unit-match { animation: fpPulse 1.4s ease-in-out infinite; }
-    .fp-legend-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 11px;
-      color: var(--muted);
-      align-items: center;
-    }
-    .fp-swatch {
-      width: 11px;
-      height: 11px;
-      border-radius: 3px;
-      display: inline-block;
-      border: 1px solid rgba(15, 23, 42, 0.25);
     }
 
     /* Table View */
@@ -893,9 +607,23 @@
       overflow-x: auto;
       box-shadow: var(--shadow);
     }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-    th { background: var(--surface-warm); font-weight: 700; color: var(--navy); white-space: nowrap; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-warm);
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
     tr:hover td { background: var(--surface-warm); }
     .td-logo {
       width: 34px;
@@ -911,7 +639,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.55);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -928,7 +656,7 @@
       max-height: 92vh;
       overflow-y: auto;
       box-shadow: 0 20px 50px rgba(0,0,0,0.45);
-      padding: 20px;
+      padding: 22px;
     }
     .modal h2 { margin: 0 0 6px; font-size: 18px; }
     .modal textarea {
@@ -943,19 +671,13 @@
       font-size: 13px;
       margin-top: 6px;
     }
-    .date-inputs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    .date-inputs-grid input {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: var(--surface-warm);
-      color: var(--ink);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 13px;
-      margin-top: 4px;
-      font-family: inherit;
+    .canvas-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 8px;
     }
-    .canvas-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 8px; }
     .color-btn {
       width: 22px;
       height: 22px;
@@ -975,29 +697,76 @@
       touch-action: none;
     }
 
-    /* Mobile Responsive */
+    /* Mobile Responsive Layout */
     @media (max-width: 768px) {
-      .topbar { position: static; padding: 11px 12px; }
-      .topbar-inner { flex-direction: column; align-items: stretch; gap: 10px; }
+      .topbar {
+        position: static;
+        padding: 14px 14px 12px;
+      }
+      .topbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .brand {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .brand-logo-box {
+        padding: 6px 12px;
+        gap: 10px;
+      }
       .brand-logo-box img { height: 22px !important; }
-      .brand-title h1 { font-size: 16px; }
-      .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
-      .actions .btn { width: 100%; justify-content: center; padding: 7px 8px; font-size: 11.5px; }
+      .brand-divider { height: 18px; }
+      .brand-title { width: 100%; }
+      .brand-title h1 { font-size: 17px; }
+      .brand-title p { font-size: 11.5px; }
+      .actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+      }
+      .actions .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 12px;
+      }
       .hk-clock {
         grid-column: 1 / -1;
         border-left: none;
         border-top: 1px solid rgba(148, 163, 184, 0.18);
-        padding: 6px 2px 0;
+        padding: 8px 2px 0;
         display: flex;
         align-items: baseline;
         justify-content: space-between;
         text-align: left;
       }
-      .container { padding: 10px 10px 32px; }
-      .search-hero-box { padding: 8px; }
-      .search-input { height: 44px; font-size: 15px; }
-      .hero-btn-open { height: 40px; flex: 1; justify-content: center; }
-      #floorFilters, #statusFilters, #categoryFilters, #mapFloorButtons {
+      .hk-clock-time { font-size: 18px; }
+      .container { padding: 12px 12px 36px; }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .kpi-card { padding: 11px 12px; }
+      .kpi-val { font-size: 22px; }
+      .panel { padding: 14px 12px; }
+      .panel-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .toolbar { padding: 12px; gap: 10px; }
+      .toolbar-row { gap: 8px; }
+      .search-input {
+        min-width: 0;
+        width: 100%;
+        flex: 1 1 100%;
+      }
+      #floorFilters, #statusFilters, #categoryFilters {
         flex-wrap: nowrap;
         overflow-x: auto;
         max-width: 100%;
@@ -1007,24 +776,35 @@
       }
       #floorFilters::-webkit-scrollbar,
       #statusFilters::-webkit-scrollbar,
-      #categoryFilters::-webkit-scrollbar,
-      #mapFloorButtons::-webkit-scrollbar { display: none; }
-      .pill { flex: 0 0 auto; }
-      .cards-grid { grid-template-columns: 1fr; gap: 10px; }
-      .fp-stage { height: 430px; }
-      .fp-hint-badge { display: none; }
+      #categoryFilters::-webkit-scrollbar { display: none; }
+      .pill {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 5px 10px;
+        font-size: 11.5px;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
       .date-inputs-grid { grid-template-columns: 1fr; }
+      .modal { padding: 16px; }
     }
 
     .print-only-header { display: none; }
     .print-only-table { display: none; }
 
+    /* Print Styles — Pure Text Excel Spreadsheet Report (No Shop Images) */
     @media print {
       @page { size: A4 landscape; margin: 10mm; }
       body { background: #fff !important; color: #111827 !important; font-size: 9pt; --ink: #111827; --muted: #4b5563; --surface: #fff; --surface-warm: #fff; --border: #9ca3af; }
-      .topbar, .toolbar, .no-print, .modal-backdrop, .toast, .workspace-aside, #mainContent, .fp-tooltip { display: none !important; }
-      .workspace-grid { display: block !important; }
-      .print-only-header { display: block !important; border-bottom: 2px solid #111827; padding-bottom: 6px; margin-bottom: 10px; }
+      .topbar, .toolbar, .no-print, .modal-backdrop, .toast, #kpiGrid, .charts-grid, #mainContent { display: none !important; }
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid #111827;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+      }
       .print-only-header img { display: none !important; }
       .container { padding: 0; max-width: 100%; }
       .global-memo-bar {
@@ -1039,7 +819,12 @@
       }
       .global-memo-text { color: #111827 !important; font-size: 8.5pt; }
       .print-only-table { display: block !important; }
-      .print-excel-table { width: 100%; border-collapse: collapse; font-size: 8.2pt; color: #111827; }
+      .print-excel-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.2pt;
+        color: #111827;
+      }
       .print-excel-table th, .print-excel-table td {
         border: 1px solid #9ca3af;
         padding: 4px 6px;
@@ -1048,7 +833,11 @@
         background: #fff !important;
         color: #111827 !important;
       }
-      .print-excel-table th { background: #e5e7eb !important; font-weight: 700; white-space: nowrap; }
+      .print-excel-table th {
+        background: #e5e7eb !important;
+        font-weight: 700;
+        white-space: nowrap;
+      }
       .print-excel-table thead { display: table-header-group; }
       .print-excel-table tr { break-inside: avoid; }
     }
@@ -1075,23 +864,23 @@
         <div class="brand-logo-box">
           <img src="https://www.theangle.com.hk/images/logo.svg" alt="The ANGLE" onerror="this.style.display='none'" />
           <div class="brand-divider"></div>
-          <img src="https://www.theangle.com.hk/images/shkp-logo-black.svg" alt="SHKP" style="height:22px;" onerror="this.style.display='none'" />
+          <img src="https://www.theangle.com.hk/images/shkp-logo-black.svg" alt="SHKP" style="height:24px;" onerror="this.style.display='none'" />
         </div>
         <div class="brand-title">
           <h1>The ANGLE 控制室商舖資訊系統</h1>
           <p id="headerSubtitle">載入中...</p>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:3px;">
-            <div id="liveSyncBadge" style="display:inline-block;font-size:10.5px;padding:1.5px 8px;border-radius:999px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.28);color:#bae6fd;">⏳ 正在檢查官網最新資料...</div>
-            <div id="viewCounterBox" class="no-print" style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;padding:1.5px 8px;border-radius:999px;background:rgba(20,184,166,0.16);border:1px solid rgba(45,212,191,0.35);color:#99f6e4;font-weight:700;">👁️ 瀏覽次數：—</div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:5px;">
+            <div id="liveSyncBadge" style="display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.28);color:#bae6fd;">⏳ 正在檢查官網最新資料...</div>
+            <div id="viewCounterBox" class="no-print" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(20,184,166,0.16);border:1px solid rgba(45,212,191,0.35);color:#99f6e4;font-weight:700;">👁️ 瀏覽次數：—</div>
           </div>
         </div>
       </div>
       <div class="actions">
-        <button id="btnSync" class="btn btn-gold" onclick="triggerSync()">🔄 即時刷新官網資料</button>
+        <button id="btnSync" class="btn btn-gold" onclick="triggerSync()">🔄 一鍵更新官網及同步 Excel</button>
         <button class="btn btn-outline-light" onclick="openGlobalMemo()">✍️ 巡查手寫備註</button>
-        <button class="btn btn-outline-light" onclick="window.print()">🖨️ 列印 / PDF</button>
+        <button class="btn btn-outline-light" onclick="window.print()">🖨️ 列印 / 匯出 PDF</button>
         <button id="btnTheme" class="btn btn-outline-light" onclick="toggleTheme()">☀️ 淺色</button>
-        <a id="btnExcelLink" class="btn btn-light" href="#" target="_blank" rel="noopener">📊 Google Drive Excel</a>
+        <a id="btnExcelLink" class="btn btn-light" href="#" target="_blank" rel="noopener">📊 開啟 Google Drive Excel</a>
         <div class="hk-clock">
           <div id="hkClockTime" class="hk-clock-time">--:--</div>
           <div id="hkClockDate" class="hk-clock-date">香港時間</div>
@@ -1103,8 +892,11 @@
   <main class="container">
     <div id="toast" class="toast">
       <span id="toastMsg"></span>
-      <button onclick="hideToast()" style="background:none;border:none;cursor:pointer;font-weight:700;color:inherit;">✕</button>
+      <button onclick="hideToast()" style="background:none;border:none;cursor:pointer;font-weight:700;">✕</button>
     </div>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" id="kpiGrid"></section>
 
     <!-- Global Handwritten Memo Preview -->
     <section class="global-memo-bar" id="globalMemoBar" style="display:none;">
@@ -1113,102 +905,62 @@
         <div class="global-memo-text" id="globalMemoText"></div>
       </div>
       <img id="globalMemoSketchImg" class="global-memo-sketch" style="display:none;" alt="手寫備註" />
-      <button class="btn btn-light btn-sm no-print" onclick="openGlobalMemo()">編輯備註</button>
+      <button class="btn btn-light no-print" onclick="openGlobalMemo()">編輯備註</button>
     </section>
 
-    <div class="workspace-grid" id="workspaceGrid">
-      <!-- LEFT MAIN WORKSPACE: Prominent Search + Shop Lookup / Floor Plan -->
-      <div class="workspace-main">
-        <!-- Prominent Top-Left Search & Toolbar -->
-        <section class="toolbar">
-          <div class="search-hero-box">
-            <div style="flex:1;min-width:250px;">
-              <div class="search-field-wrap">
-                <span class="search-icon">🔍</span>
-                <input
-                  id="searchInput"
-                  class="search-input"
-                  type="text"
-                  placeholder="搜尋店名、舖號（如 G36 / 815）、電話、樓層或分類..."
-                  oninput="onSearchInput()"
-                  autocomplete="off"
-                />
-                <button id="searchClearBtn" class="search-clear-btn" type="button" onclick="clearSearch()" title="清除搜尋 (Esc)">✕</button>
-              </div>
-              <div class="search-kbd-hint">快捷操作：按 <kbd>/</kbd> 立即搜尋 ｜ 按 <kbd>Esc</kbd> 清空 ｜ 點擊電話號碼直接複製</div>
-            </div>
-            <button id="btnOpenNow" class="hero-btn-open" type="button" onclick="toggleOpenNow()">
-              🕒 此刻營業中 <span id="openNowCountBadge">(—)</span>
-            </button>
-            <button class="btn btn-light" type="button" onclick="resetFilters()" style="height:44px;" title="清除所有篩選條件">↺ 重置</button>
+    <!-- Charts -->
+    <section class="charts-grid">
+      <div class="panel panel-accent-amber">
+        <div class="panel-header">
+          <h2 class="panel-title">📈 各樓層舖位狀態分佈</h2>
+          <div class="legend">
+            <span class="legend-item"><i class="dot" style="background:#14b8a6"></i>營業中</span>
+            <span class="legend-item"><i class="dot" style="background:#f59e0b"></i>試業中</span>
+            <span class="legend-item"><i class="dot" style="background:#38bdf8"></i>即將開業</span>
+            <span class="legend-item"><i class="dot" style="background:#f87171"></i>待確認</span>
+            <span class="legend-item"><i class="dot" style="background:#475569"></i>空置</span>
           </div>
-
-          <div class="toolbar-row">
-            <div class="pill-group" id="mainTabGroup">
-              <button class="pill main-tab-pill active" data-tab="shops" onclick="setMainTab('shops', this)">🏬 店舖電話及時間</button>
-              <button class="pill main-tab-pill" data-tab="floorplan" onclick="setMainTab('floorplan', this)">🗺️ 商場平面圖（店名＋Logo）</button>
-              <button class="pill main-tab-pill" data-tab="diffs" onclick="setMainTab('diffs', this)">📝 更新對照 (<span id="diffCountBadge">0</span>)</button>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-              <span id="resultMetaText" class="result-meta-text"></span>
-              <button id="btnViewMode" class="btn btn-light btn-sm" onclick="toggleViewMode()">📋 切換表格視圖</button>
-            </div>
-          </div>
-
-          <div class="toolbar-row" id="filterBar">
-            <div class="pill-group" id="floorFilters"></div>
-            <div class="pill-group" id="statusFilters"></div>
-          </div>
-          <div class="toolbar-row" id="categoryFilterRow" style="border-top:1px dashed var(--border);padding-top:8px;">
-            <div class="pill-group" id="categoryFilters"></div>
-          </div>
-        </section>
-
-        <!-- Main Content (Shops Cards / Table / Floor Plan / Diffs) -->
-        <section id="mainContent"></section>
-        <section id="printTableSection" class="print-only-table"></section>
+        </div>
+        <div id="floorChart"></div>
       </div>
 
-      <!-- RIGHT COMPACT ANALYTICS COLUMN -->
-      <aside class="workspace-aside no-print" id="analyticsAside">
-        <div class="aside-header">
-          <div class="aside-header-title">📊 <span>分析報表</span></div>
-          <button id="btnToggleAside" class="aside-toggle-btn" type="button" onclick="toggleAside()" title="收合／展開分析報表">◀ 收合</button>
+      <div class="panel panel-accent-cyan">
+        <div class="panel-header">
+          <h2 class="panel-title">🍩 整體出租及營業比例</h2>
         </div>
-        <div class="aside-body">
-          <!-- Compact KPI Cards -->
-          <section class="kpi-grid-compact" id="kpiGrid"></section>
+        <div id="donutChart" style="display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;"></div>
+        <div id="categorySummary" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);"></div>
+      </div>
+    </section>
 
-          <!-- Compact Donut + Category -->
-          <section class="panel panel-accent-cyan">
-            <div class="panel-header">
-              <h2 class="panel-title">🍩 整體出租及營業比例</h2>
-            </div>
-            <div id="donutChart" style="display:flex;align-items:center;justify-content:space-between;gap:10px;"></div>
-            <div id="categorySummary" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border);"></div>
-          </section>
-
-          <!-- Compact Floor Stacked Bars -->
-          <section class="panel panel-accent-amber">
-            <div class="panel-header">
-              <h2 class="panel-title">📈 各樓層舖位分佈</h2>
-            </div>
-            <div class="legend" style="margin-bottom:8px;">
-              <span class="legend-item"><i class="dot" style="background:#14b8a6"></i>營業</span>
-              <span class="legend-item"><i class="dot" style="background:#f59e0b"></i>試業</span>
-              <span class="legend-item"><i class="dot" style="background:#38bdf8"></i>即將</span>
-              <span class="legend-item"><i class="dot" style="background:#f87171"></i>待確</span>
-              <span class="legend-item"><i class="dot" style="background:#475569"></i>空置</span>
-            </div>
-            <div id="floorChart"></div>
-          </section>
+    <!-- Toolbar -->
+    <section class="toolbar">
+      <div class="toolbar-row">
+        <div class="pill-group" id="mainTabGroup">
+          <button class="pill active" onclick="setMainTab('shops', this)">🏬 全部店舖</button>
+          <button class="pill" onclick="setMainTab('diffs', this)">📝 今次更新對照 (<span id="diffCountBadge">0</span>)</button>
         </div>
-      </aside>
-    </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button id="btnThePoint" class="pill pill-thepoint" onclick="toggleThePoint()">🅿️ 即賺分商戶 (<span id="thePointBtnCount">0</span>)</button>
+          <button id="btnOpenNow" class="pill" onclick="toggleOpenNow()">🕒 此刻營業中</button>
+          <input id="searchInput" class="search-input" type="text" placeholder="搜尋店名、舖號、電話、備註..." oninput="renderContent()" />
+          <button class="btn btn-light" onclick="resetFilters()" title="清除所有篩選條件">↺ 重置</button>
+          <button id="btnViewMode" class="btn btn-light" onclick="toggleViewMode()">📋 切換表格視圖</button>
+        </div>
+      </div>
+      <div class="toolbar-row" id="filterBar">
+        <div class="pill-group" id="floorFilters"></div>
+        <div class="pill-group" id="statusFilters"></div>
+      </div>
+      <div class="toolbar-row" id="categoryFilterRow" style="border-top:1px dashed var(--border);padding-top:10px;">
+        <div class="pill-group" id="categoryFilters"></div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section id="mainContent"></section>
+    <section id="printTableSection" class="print-only-table"></section>
   </main>
-
-  <!-- Floor Plan Hover Tooltip -->
-  <div id="fpTooltip" class="fp-tooltip"></div>
 
   <!-- Note & Handwriting Modal -->
   <div id="noteModal" class="modal-backdrop">
@@ -1218,7 +970,7 @@
           <h2 id="modalTitle">編輯備註</h2>
           <div id="modalSub" style="font-size:12px;color:var(--muted);"></div>
         </div>
-        <button class="btn btn-light btn-sm" onclick="closeModal()">✕ 關閉</button>
+        <button class="btn btn-light" onclick="closeModal()">✕ 關閉</button>
       </div>
 
       <div id="modalDatesSection" class="date-inputs-grid" style="display:none;">
@@ -1230,6 +982,13 @@
           <label style="font-size:12.5px;font-weight:700;">🎉 正式開業日期</label>
           <input id="modalGrandOpenInput" type="text" placeholder="例如：2026-12-18 或 待定" />
         </div>
+      </div>
+
+      <div id="modalThePointSection" style="display:none;margin-top:12px;padding:9px 12px;border-radius:10px;background:var(--surface-warm);border:1px solid var(--border);">
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;cursor:pointer;">
+          <input id="modalThePointInput" type="checkbox" style="width:16px;height:16px;accent-color:#f59e0b;cursor:pointer;" />
+          <span>🅿️ 參與 The Point「即賺分」（可賺取 The Point 積分商戶）</span>
+        </label>
       </div>
 
       <div style="margin-top:14px;">
@@ -1250,15 +1009,15 @@
             <option value="2.8" selected>中</option>
             <option value="4.8">粗</option>
           </select>
-          <button class="btn btn-light btn-sm" onclick="clearCanvas()">🧹 清除畫布</button>
+          <button class="btn btn-light" style="padding:4px 10px;font-size:12px;" onclick="clearCanvas()">🧹 清除畫布</button>
         </div>
         <canvas id="sketchCanvas" width="620" height="220"></canvas>
       </div>
 
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;">
         <div style="display:flex;gap:8px;">
-          <button class="btn btn-light btn-sm" onclick="exportNotesJson()">📤 匯出全部備註</button>
-          <label class="btn btn-light btn-sm" style="margin:0;cursor:pointer;">
+          <button class="btn btn-light" style="font-size:12px;padding:6px 10px;" onclick="exportNotesJson()">📤 匯出全部備註</button>
+          <label class="btn btn-light" style="font-size:12px;padding:6px 10px;margin:0;cursor:pointer;">
             📥 匯入備註
             <input type="file" accept="application/json" style="display:none;" onchange="importNotesJson(event)" />
           </label>
@@ -1272,47 +1031,22 @@
   </div>
 
   <script src="data/dashboard_data.js"></script>
-  <script src="data/floorplans.js"></script>
   <script>
     let DATA = window.DASHBOARD_DATA || null;
-    const FLOORPLAN_SVGS = window.FLOORPLAN_SVGS || {};
-    const SVG_NS = 'http://www.w3.org/2000/svg';
-    const FLOORS_ORDER = ['G/F', '1/F', '2/F', '6/F', '7/F', '8/F', '9/F', '10/F'];
-
     let NOTES = {};
     let state = {
-      mainTab: 'shops',       // 'shops' | 'floorplan' | 'diffs'
+      mainTab: 'shops',
       floor: 'ALL',
       status: 'ALL',
       category: 'ALL',
       openNowOnly: false,
-      viewMode: 'cards',      // 'cards' | 'table'
-      asideCollapsed: false,
-      mapFloor: 'G/F',
-      mapLabelMode: 'full',   // 'full' | 'compact' | 'code'
-      mapSelectedSvgId: null,
-      mapSelectedShopIds: [],
-      mapTransform: { x: 0, y: 0, k: 1 },
+      thePointOnly: false,
+      viewMode: 'cards', // 'cards' | 'table'
       modalKey: null,
       penColor: '#111827',
       penWidth: 2.8,
       drawing: false,
       canvasDirty: false,
-    };
-
-    let fpRuntime = {
-      svgEl: null,
-      viewportG: null,
-      baseViewBox: null,
-      pathLookup: new Map(),   // svgId -> { pathEl, shops, bbox, isPrimaryFor: Set }
-      shopToSvgIds: new Map(), // shopId -> [svgId...]
-      dragging: false,
-      dragStartX: 0,
-      dragStartY: 0,
-      originX: 0,
-      originY: 0,
-      dragMoved: false,
-      pinchDist: 0,
     };
 
     const STATUS_COLORS = {
@@ -1321,12 +1055,6 @@
       '即將開業': '#38bdf8',
       '待確認': '#f87171',
       '空置': '#475569',
-    };
-
-    const UNIT_KEY_ALIASES = {
-      '116': 'kiosk116',
-      '701703&705706': '701706',
-      'g06&g26a': 'g06&26a',
     };
 
     const CATEGORY_ZH = {
@@ -1357,22 +1085,18 @@
       const el = document.getElementById('toast');
       el.className = `toast show ${type}`;
       document.getElementById('toastMsg').textContent = msg;
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => hideToast(), 3800);
     }
-    function hideToast() { document.getElementById('toast').className = 'toast'; }
+    function hideToast() {
+      document.getElementById('toast').className = 'toast';
+    }
 
     const isLocalServer = ['127.0.0.1', 'localhost'].includes(location.hostname);
 
     async function loadInitial() {
+      // Load notes from localStorage first, then try server /api/notes
       try {
         NOTES = JSON.parse(localStorage.getItem('the_angle_notes_v1') || '{}');
       } catch { NOTES = {}; }
-
-      if (localStorage.getItem('the_angle_aside_collapsed') === '1') {
-        state.asideCollapsed = true;
-        applyAsideState();
-      }
 
       if (isLocalServer && location.protocol.startsWith('http')) {
         try {
@@ -1387,30 +1111,15 @@
       }
 
       if (!DATA) {
-        showToast('尚未載入資料，請檢查 data/dashboard_data.js。', 'err');
+        showToast('尚未載入資料，請先執行「一鍵更新_The_ANGLE.bat」或「啟動Dashboard.bat」。', 'err');
         return;
       }
       renderAll();
+      // Auto-sync live official website API on every page load / F5 refresh
       autoSyncOfficialOnLoad();
       loadViewCounter();
       updateHKClock();
       setInterval(updateHKClock, 15000);
-    }
-
-    function applyAsideState() {
-      const grid = document.getElementById('workspaceGrid');
-      const btn = document.getElementById('btnToggleAside');
-      grid.classList.toggle('aside-collapsed', state.asideCollapsed);
-      btn.textContent = state.asideCollapsed ? '▶ 展開' : '◀ 收合';
-      if (state.mainTab === 'floorplan') {
-        setTimeout(() => applyMapTransform(), 80);
-      }
-    }
-
-    function toggleAside() {
-      state.asideCollapsed = !state.asideCollapsed;
-      localStorage.setItem('the_angle_aside_collapsed', state.asideCollapsed ? '1' : '0');
-      applyAsideState();
     }
 
     function updateHKClock() {
@@ -1419,11 +1128,19 @@
       if (!tEl || !dEl) return;
       const now = new Date();
       tEl.textContent = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Hong_Kong', hour: '2-digit', minute: '2-digit', hour12: false,
+        timeZone: 'Asia/Hong_Kong',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
       }).format(now);
-      dEl.textContent = new Intl.DateTimeFormat('zh-HK', {
-        timeZone: 'Asia/Hong_Kong', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long',
+      const dParts = new Intl.DateTimeFormat('zh-HK', {
+        timeZone: 'Asia/Hong_Kong',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        weekday: 'long',
       }).format(now);
+      dEl.textContent = dParts;
     }
 
     async function loadViewCounter() {
@@ -1450,11 +1167,32 @@
       if (!raw) return '';
       let s = String(raw).trim().toLowerCase();
       s = s.replace(/^(?:l\d+|g\/f|\d+\/f|g)\s*[-–—]\s*/, '');
-      s = s.replace(/kiosk\s*no\.?/g, 'kiosk');
-      s = s.replace(/^osa\s*/g, '');
-      s = s.replace(/[\s,，、\-–—_]+/g, '');
+      s = s.replace(/kiosk no\./g, 'kiosk').replace(/kiosk no/g, 'kiosk');
+      s = s.replace(/[\s,，、\-–—]+/g, '');
       s = s.replace(/^g(?=\d)/, '').replace(/&g(?=\d)/g, '&');
-      return UNIT_KEY_ALIASES[s] || s;
+      const aliases = { 'kiosk116': '116', '701706': '701703&705706' };
+      return aliases[s] || s;
+    }
+
+    function getShopThePoint(s) {
+      const custom = NOTES[s.id] || {};
+      if (custom.isThePoint !== undefined) return Boolean(custom.isThePoint);
+      return Boolean(s.isThePoint);
+    }
+
+    function detectApiItemThePointJS(item) {
+      if (!item) return false;
+      for (const f of ['is_the_point', 'the_point', 'ipe', 'is_ipe', 'instant_point_earn']) {
+        if (item[f] === true || item[f] === 'Y' || item[f] === '1' || item[f] === 'true') return true;
+      }
+      const parts = [
+        JSON.stringify(item.tags || []),
+        item.card_description || '',
+        item.inner_content || '',
+        JSON.stringify(item.external_links || '')
+      ].join(' ');
+      if (/不適用.{0,6}即賺分|非即賺分|未參與.{0,8}The\s*Point/i.test(parts)) return false;
+      return /即賺分|可賺積分|可賺分|instant\s*point\s*earn|\bthe\s*point\b/i.test(parts);
     }
 
     function normalizeFloorJS(rawFloor, rawUnit) {
@@ -1480,20 +1218,22 @@
     }
 
     function recomputeStats() {
-      const totals = { total: 0, '營業中': 0, '試業中': 0, '即將開業': 0, '待確認': 0, '空置': 0, updatedToday: 0 };
+      const floorsOrder = ['G/F', '1/F', '2/F', '6/F', '7/F', '8/F', '9/F', '10/F'];
+      const totals = { total: 0, '營業中': 0, '試業中': 0, '即將開業': 0, '待確認': 0, '空置': 0, updatedToday: 0, thePoint: 0 };
       const byFloor = {};
-      FLOORS_ORDER.forEach(f => byFloor[f] = { total: 0, '營業中': 0, '試業中': 0, '即將開業': 0, '待確認': 0, '空置': 0 });
+      floorsOrder.forEach(f => byFloor[f] = { total: 0, '營業中': 0, '試業中': 0, '即將開業': 0, '待確認': 0, '空置': 0 });
 
       for (const s of DATA.shops) {
         totals.total++;
         if (totals[s.status] !== undefined) totals[s.status]++;
         if (s.updatedDate === DATA.today) totals.updatedToday++;
+        if (getShopThePoint(s)) totals.thePoint++;
         if (!byFloor[s.floor]) byFloor[s.floor] = { total: 0, '營業中': 0, '試業中': 0, '即將開業': 0, '待確認': 0, '空置': 0 };
         byFloor[s.floor].total++;
         if (byFloor[s.floor][s.status] !== undefined) byFloor[s.floor][s.status]++;
       }
       DATA.kpis = totals;
-      DATA.floorBreakdown = FLOORS_ORDER.filter(f => byFloor[f]).map(f => ({ floor: f, ...byFloor[f] }));
+      DATA.floorBreakdown = floorsOrder.filter(f => byFloor[f]).map(f => ({ floor: f, ...byFloor[f] }));
     }
 
     async function autoSyncOfficialOnLoad() {
@@ -1525,21 +1265,16 @@
           const name = (item.shop_name || '').trim();
           const catZh = mapCategoryZh(item.category, item._source);
 
-          let existing = byKey.get(key);
-          if (!existing && name) {
-            existing = DATA.shops.find(s => String(s.name || '').trim().toLowerCase() === name.toLowerCase());
-          }
+          const existing = byKey.get(key);
           if (existing) {
             if (logoUrl) existing.logoUrl = logoUrl;
             if (thumbnailUrl) existing.thumbnailUrl = thumbnailUrl;
             if (catZh && catZh !== '—') existing.category = catZh;
             existing.sourceType = item._source;
-            existing.inOfficialApi = true;
-            const normPhoneOld = String(existing.phone || '').replace(/\s+/g, '');
+            const normPhoneOld = existing.phone.replace(/\s+/g, '');
             const normPhoneNew = phone.replace(/\s+/g, '');
             const hasRealPhone = !['', '—', '-', 'N/A', 'TBC'].includes(phone);
-            const isMultiCuratedPhone = String(existing.phone || '').includes(';');
-            const phoneChanged = hasRealPhone && !isMultiCuratedPhone && normPhoneOld !== normPhoneNew;
+            const phoneChanged = hasRealPhone && normPhoneOld !== normPhoneNew;
             const statusChanged = existing.status !== '試業中' && existing.status !== apiStatus;
             if (phoneChanged || statusChanged) {
               if (phoneChanged) existing.phone = phone;
@@ -1547,8 +1282,14 @@
               existing.updatedDate = todayStr;
               liveChanges++;
             }
+            if (detectApiItemThePointJS(item) && !existing.isThePoint) {
+              existing.isThePoint = true;
+              existing.thePointSource = '官網即時同步';
+              liveChanges++;
+            }
           } else {
             const floor = normalizeFloorJS(item.floor, item.shop_number);
+            const apiThePoint = detectApiItemThePointJS(item);
             const newShop = {
               id: key,
               floor,
@@ -1560,6 +1301,8 @@
               hours,
               note: `${todayStr} 網頁即時偵測官網新店舖`,
               updatedDate: todayStr,
+              isThePoint: apiThePoint,
+              thePointSource: apiThePoint ? '官網即時同步' : '',
               logoUrl,
               thumbnailUrl,
               inOfficialApi: true,
@@ -1578,7 +1321,7 @@
         badge.style.background = 'rgba(16, 185, 129, 0.22)';
         badge.style.color = '#a7f3d0';
         badge.textContent = liveChanges > 0
-          ? `🟢 已即時同步官網（${apiItems.length} 間），偵測到 ${liveChanges} 項變動`
+          ? `🟢 已即時同步官網（${apiItems.length} 間），偵測到 ${liveChanges} 項最新變動`
           : `🟢 已即時對照官網（${apiItems.length} 間商戶最新）`;
       } catch (e) {
         badge.style.background = 'rgba(245, 158, 11, 0.2)';
@@ -1615,7 +1358,7 @@
         DATA = json.data;
         renderAll();
         const meta = DATA.syncMeta || {};
-        showToast(`✅ 同步完成！官網共 ${DATA.apiCount} 間商戶，偵測變動 ${meta.liveChangesCount || 0} 項。`, 'ok');
+        showToast(`✅ 同步完成！官網共 ${DATA.apiCount} 間商戶，偵測變動 ${meta.liveChangesCount || 0} 項。${meta.uploadOk ? '已更新至 Google Drive Excel。' : '（本機已更新）'}`, 'ok');
       } catch (err) {
         showToast('❌ 同步失敗：' + err.message, 'err');
       } finally {
@@ -1627,7 +1370,7 @@
     function renderAll() {
       const occRate = DATA.kpis.total ? Math.round(((DATA.kpis.total - (DATA.kpis['空置'] || 0)) / DATA.kpis.total) * 100) : 0;
       document.getElementById('headerSubtitle').textContent =
-        `同步：${DATA.generatedAt} ｜ 官網目錄：${DATA.apiCount} 間 ｜ 總舖位：${DATA.kpis.total} ｜ 出租率：${occRate}%`;
+        `最後同步：${DATA.generatedAt} ｜ 官網目錄：${DATA.apiCount} 間商戶 ｜ 總舖位：${DATA.kpis.total} ｜ 出租率：${occRate}%`;
       const btnExcel = document.getElementById('btnExcelLink');
       if (DATA.spreadsheetUrl) {
         btnExcel.href = DATA.spreadsheetUrl;
@@ -1639,10 +1382,10 @@
         document.getElementById('btnSync').textContent = '🔄 即時刷新官網資料';
       }
       document.getElementById('diffCountBadge').textContent = (DATA.diffs || []).length;
-
-      const openNowTotal = (DATA.shops || []).filter(isShopOpenNow).length;
-      const openBadge = document.getElementById('openNowCountBadge');
-      if (openBadge) openBadge.textContent = `(${openNowTotal})`;
+      const tpBtnCnt = document.getElementById('thePointBtnCount');
+      if (tpBtnCnt) tpBtnCnt.textContent = (DATA.shops || []).filter(s => getShopThePoint(s)).length;
+      const tpBtn = document.getElementById('btnThePoint');
+      if (tpBtn) tpBtn.classList.toggle('active', state.thePointOnly);
 
       renderKPIs();
       renderGlobalMemo();
@@ -1653,29 +1396,22 @@
 
     function renderKPIs() {
       const k = DATA.kpis;
+      const tpCount = (DATA.shops || []).filter(s => getShopThePoint(s)).length;
       const items = [
-        { key: 'ALL', label: '總舖位數', val: k.total, color: 'var(--ink)', sub: '全場統計單位', span2: true },
+        { key: 'ALL', label: '總舖位數', val: k.total, color: 'var(--ink)', sub: '全場統計單位' },
         { key: '營業中', label: '營業中', val: k['營業中'], color: 'var(--green)', sub: `${Math.round((k['營業中']/Math.max(k.total,1))*100)}% 佔比` },
+        { key: 'THEPOINT', label: '🅿️ 即賺分商戶', val: tpCount, color: '#fbbf24', sub: `The Point 可賺積分 (${(DATA.ipeBaselineDate || '2026-12-21').slice(5)})` },
         { key: '試業中', label: '試業中', val: k['試業中'], color: 'var(--amber)', sub: 'Soft Opening' },
         { key: '即將開業', label: '即將開業', val: k['即將開業'], color: 'var(--blue)', sub: 'Coming Soon' },
-        { key: '待確認', label: '待確認', val: k['待確認'], color: 'var(--purple)', sub: '需現場核實' },
+        { key: '待確認', label: '待確認', val: k['待確認'], color: 'var(--purple)', sub: '需現場/電話核實' },
         { key: '空置', label: '空置', val: k['空置'], color: 'var(--slate)', sub: '待租舖位' },
-        { key: 'UPDATED', label: `更新 (${(DATA.today || '').slice(5)})`, val: k.updatedToday, color: 'var(--gold)', sub: '同步日期' },
+        { key: 'UPDATED', label: `今日更新 (${DATA.today.slice(5)})`, val: k.updatedToday, color: 'var(--gold)', sub: '本次同步日期' },
       ];
       document.getElementById('kpiGrid').innerHTML = items.map(it => {
-        const isActive = (it.key === state.status) || (it.key === 'ALL' && state.status === 'ALL');
-        if (it.span2) {
-          return `
-            <div class="kpi-card kpi-span-2 ${isActive ? 'active' : ''}" onclick="filterFromKPI('${it.key}')">
-              <div class="kpi-bar" style="background:${it.color}"></div>
-              <div>
-                <div class="kpi-label">${it.label}</div>
-                <div class="kpi-sub">${it.sub}</div>
-              </div>
-              <div class="kpi-val" style="color:${it.color}">${it.val}</div>
-            </div>
-          `;
-        }
+        const isActive =
+          (it.key === 'THEPOINT' && state.thePointOnly) ||
+          (it.key === 'ALL' && state.status === 'ALL' && !state.thePointOnly) ||
+          (it.key !== 'ALL' && it.key !== 'THEPOINT' && it.key === state.status);
         return `
           <div class="kpi-card ${isActive ? 'active' : ''}" onclick="filterFromKPI('${it.key}')">
             <div class="kpi-bar" style="background:${it.color}"></div>
@@ -1688,16 +1424,28 @@
     }
 
     function filterFromKPI(key) {
-      state.mainTab = 'shops';
-      syncMainTabUI();
-      state.status = (key === 'UPDATED') ? 'ALL' : key;
-      const inp = document.getElementById('searchInput');
-      if (key === 'UPDATED') {
-        inp.value = DATA.today;
-      } else if (inp.value === DATA.today) {
-        inp.value = '';
+      if (key === 'THEPOINT') {
+        state.mainTab = 'shops';
+        state.thePointOnly = !state.thePointOnly;
+        const tpBtn = document.getElementById('btnThePoint');
+        if (tpBtn) tpBtn.classList.toggle('active', state.thePointOnly);
+        renderKPIs();
+        renderFilters();
+        renderContent();
+        return;
       }
-      updateSearchClearBtn();
+      state.mainTab = 'shops';
+      if (key === 'ALL') {
+        state.thePointOnly = false;
+        const tpBtn = document.getElementById('btnThePoint');
+        if (tpBtn) tpBtn.classList.remove('active');
+      }
+      state.status = (key === 'UPDATED') ? 'ALL' : key;
+      if (key === 'UPDATED') {
+        document.getElementById('searchInput').value = DATA.today;
+      } else if (document.getElementById('searchInput').value === DATA.today) {
+        document.getElementById('searchInput').value = '';
+      }
       renderKPIs();
       renderFilters();
       renderContent();
@@ -1711,65 +1459,75 @@
       if (gm.text || gm.sketch) {
         bar.style.display = 'flex';
         txtEl.textContent = gm.text || '（僅手寫草圖備註）';
-        if (gm.sketch) { imgEl.src = gm.sketch; imgEl.style.display = 'block'; }
-        else { imgEl.style.display = 'none'; }
+        if (gm.sketch) {
+          imgEl.src = gm.sketch;
+          imgEl.style.display = 'block';
+        } else {
+          imgEl.style.display = 'none';
+        }
       } else {
         bar.style.display = 'none';
       }
     }
 
     function renderCharts() {
-      const keys = ['營業中', '試業中', '即將開業', '待確認', '空置'];
-
-      // 1. Compact clickable Floor Stacked Horizontal Bars
+      // 1. Floor stacked horizontal bar chart (SVG)
       const rows = DATA.floorBreakdown || [];
       const maxTotal = Math.max(...rows.map(r => r.total), 1);
-      document.getElementById('floorChart').innerHTML = rows.map(r => {
-        const segs = keys.map(k => {
+      const keys = ['營業中', '試業中', '即將開業', '待確認', '空置'];
+      const svgH = rows.length * 32 + 12;
+      let barsHtml = `<svg viewBox="0 0 640 ${svgH}" width="100%" style="max-height:280px;">`;
+      rows.forEach((r, idx) => {
+        const y = idx * 32 + 6;
+        barsHtml += `<text x="0" y="${y + 16}" font-size="12" font-weight="700" fill="var(--ink)">${r.floor}</text>`;
+        let x = 52;
+        const availW = 530;
+        keys.forEach(k => {
           const cnt = r[k] || 0;
-          if (!cnt) return '';
-          const pct = (cnt / maxTotal) * 100;
-          return `<div class="floor-bar-seg" style="width:${pct.toFixed(2)}%;background:${STATUS_COLORS[k]};" title="${r.floor} ${k}: ${cnt}"></div>`;
-        }).join('');
-        return `
-          <div class="floor-bar-row" onclick="jumpToFloorFromChart('${escapeHtml(r.floor)}')" title="點擊篩選 ${escapeHtml(r.floor)}">
-            <span style="font-size:11px;font-weight:700;">${escapeHtml(r.floor)}</span>
-            <div class="floor-bar-track">${segs}</div>
-            <span style="font-size:10.5px;font-weight:700;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;">${r.total}</span>
-          </div>
-        `;
-      }).join('');
+          if (cnt > 0) {
+            const w = (cnt / maxTotal) * availW;
+            barsHtml += `<rect x="${x}" y="${y + 3}" width="${Math.max(w - 1, 2)}" height="18" rx="3" fill="${STATUS_COLORS[k]}"><title>${r.floor} ${k}: ${cnt}</title></rect>`;
+            if (w > 18) {
+              barsHtml += `<text x="${x + w / 2}" y="${y + 16}" font-size="10" font-weight="700" fill="${k === '空置' ? '#f1f5f9' : '#0b1120'}" text-anchor="middle">${cnt}</text>`;
+            }
+            x += w;
+          }
+        });
+        barsHtml += `<text x="${x + 8}" y="${y + 16}" font-size="11" font-weight="700" fill="var(--muted)">${r.total}</text>`;
+      });
+      barsHtml += `</svg>`;
+      document.getElementById('floorChart').innerHTML = barsHtml;
 
-      // 2. Compact Donut Chart (104x104)
+      // 2. Donut Chart (SVG)
       const total = Math.max(DATA.kpis.total, 1);
-      const r = 39, cx = 52, cy = 52, circ = 2 * Math.PI * r;
+      const r = 58, cx = 75, cy = 75, circ = 2 * Math.PI * r;
       let offset = 0;
       let segs = '';
-      let legend = '<div style="display:flex;flex-direction:column;gap:4px;font-size:11px;flex:1;min-width:120px;">';
+      let legend = '<div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">';
       keys.forEach(k => {
         const cnt = DATA.kpis[k] || 0;
         const pct = (cnt / total) * 100;
         const dash = (cnt / total) * circ;
         if (cnt > 0) {
-          segs += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${STATUS_COLORS[k]}" stroke-width="14" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" />`;
+          segs += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${STATUS_COLORS[k]}" stroke-width="20" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" />`;
           offset += dash;
         }
-        legend += `<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+        legend += `<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
           <span class="legend-item"><i class="dot" style="background:${STATUS_COLORS[k]}"></i>${k}</span>
-          <strong style="font-variant-numeric:tabular-nums;">${cnt} <span style="color:var(--muted);font-weight:500;">(${pct.toFixed(0)}%)</span></strong>
+          <strong>${cnt} (${pct.toFixed(0)}%)</strong>
         </div>`;
       });
       legend += '</div>';
       const svgDonut = `
-        <svg width="104" height="104" viewBox="0 0 104 104" style="flex-shrink:0;">
+        <svg width="150" height="150" viewBox="0 0 150 150">
           ${segs}
-          <text x="52" y="50" text-anchor="middle" font-size="18" font-weight="800" style="fill:var(--ink)">${DATA.kpis.total}</text>
-          <text x="52" y="64" text-anchor="middle" font-size="9.5" style="fill:var(--muted)">總舖位</text>
+          <text x="75" y="72" text-anchor="middle" font-size="22" font-weight="800" style="fill:var(--ink)">${DATA.kpis.total}</text>
+          <text x="75" y="90" text-anchor="middle" font-size="11" style="fill:var(--muted)">總舖位</text>
         </svg>
       `;
       document.getElementById('donutChart').innerHTML = svgDonut + legend;
 
-      // 3. Compact Category Summary Pills
+      // 3. Official Category Summary Pills inside Donut Panel
       const catCounts = {};
       (DATA.shops || []).forEach(s => {
         if (s.status === '空置' || !s.category || s.category === '—') return;
@@ -1777,10 +1535,10 @@
       });
       const topCats = Object.entries(catCounts).sort((a, b) => b[1] - a[1]);
       document.getElementById('categorySummary').innerHTML = `
-        <div style="font-size:11px;font-weight:700;color:var(--navy);margin-bottom:5px;">🏷️ 分類統計（點擊篩選）</div>
-        <div style="display:flex;flex-wrap:wrap;gap:4px;">
+        <div style="font-size:12px;font-weight:700;color:var(--ink);margin-bottom:8px;">🏷️ 官網店舖分類統計</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
           ${topCats.map(([cat, cnt]) =>
-            `<span onclick="setCategory('${escapeHtml(cat)}')" style="cursor:pointer;font-size:10.5px;padding:2px 7px;border-radius:999px;background:var(--surface-warm);border:1px solid var(--border);color:var(--ink);">
+            `<span onclick="setCategory('${escapeHtml(cat)}')" style="cursor:pointer;font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--surface-warm);border:1px solid var(--border);color:var(--ink);">
               ${escapeHtml(cat)} <strong style="color:var(--gold);">${cnt}</strong>
             </span>`
           ).join('')}
@@ -1788,16 +1546,8 @@
       `;
     }
 
-    function jumpToFloorFromChart(fl) {
-      if (state.mainTab === 'floorplan') {
-        setMapFloor(fl);
-      } else {
-        setFloor(fl);
-      }
-    }
-
     function renderFilters() {
-      const floors = ['ALL', ...FLOORS_ORDER.filter(f => DATA.shops.some(s => s.floor === f))];
+      const floors = ['ALL', ...new Set(DATA.shops.map(s => s.floor))];
       document.getElementById('floorFilters').innerHTML = floors.map(fl =>
         `<button class="pill ${state.floor === fl ? 'active' : ''}" onclick="setFloor('${fl}')">${fl === 'ALL' ? '全部樓層' : fl}</button>`
       ).join('');
@@ -1819,8 +1569,8 @@
       const sortedCats = Object.entries(catCounts).sort((a, b) => b[1] - a[1]).map(([c]) => c);
       const catButtons = [
         { key: 'ALL', label: '全部分類' },
-        { key: '__DINES__', label: `🍽️ 餐飲 (${dinesCnt})` },
-        { key: '__SHOPS__', label: `🛍️ 零售 (${shopsCnt})` },
+        { key: '__DINES__', label: `🍽️ 餐飲美饌 (${dinesCnt})` },
+        { key: '__SHOPS__', label: `🛍️ 零售商店 (${shopsCnt})` },
         ...sortedCats.map(c => ({ key: c, label: `${c} (${catCounts[c]})` }))
       ];
       document.getElementById('categoryFilters').innerHTML = catButtons.map(b =>
@@ -1828,21 +1578,12 @@
       ).join('');
     }
 
-    function syncMainTabUI() {
-      document.querySelectorAll('#mainTabGroup .pill').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === state.mainTab);
-      });
-      document.getElementById('filterBar').style.display = state.mainTab === 'shops' ? 'flex' : 'none';
-      document.getElementById('categoryFilterRow').style.display = state.mainTab === 'shops' ? 'flex' : 'none';
-      document.getElementById('btnViewMode').style.display = state.mainTab === 'shops' ? 'inline-flex' : 'none';
-    }
-
     function setMainTab(tab, el) {
       state.mainTab = tab;
-      if (tab === 'floorplan' && state.floor !== 'ALL') {
-        state.mapFloor = state.floor;
-      }
-      syncMainTabUI();
+      document.querySelectorAll('#mainTabGroup .pill').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+      document.getElementById('filterBar').style.display = tab === 'shops' ? 'flex' : 'none';
+      document.getElementById('categoryFilterRow').style.display = tab === 'shops' ? 'flex' : 'none';
       renderContent();
     }
     function setFloor(fl) { state.floor = fl; renderFilters(); renderContent(); }
@@ -1850,7 +1591,6 @@
     function setCategory(cat) {
       state.mainTab = 'shops';
       state.category = cat;
-      syncMainTabUI();
       renderFilters();
       renderContent();
     }
@@ -1860,45 +1600,35 @@
         state.viewMode === 'cards' ? '📋 切換表格視圖' : '🖼️ 切換圖文卡片';
       renderContent();
     }
+
     function toggleOpenNow() {
+      state.mainTab = 'shops';
       state.openNowOnly = !state.openNowOnly;
       document.getElementById('btnOpenNow').classList.toggle('active', state.openNowOnly);
-      if (state.mainTab === 'diffs') {
-        state.mainTab = 'shops';
-        syncMainTabUI();
-      }
       renderContent();
     }
-    function updateSearchClearBtn() {
-      const inp = document.getElementById('searchInput');
-      const btn = document.getElementById('searchClearBtn');
-      if (btn) btn.classList.toggle('show', Boolean(inp && inp.value.length > 0));
+
+    function toggleThePoint() {
+      state.mainTab = 'shops';
+      state.thePointOnly = !state.thePointOnly;
+      document.getElementById('btnThePoint').classList.toggle('active', state.thePointOnly);
+      renderKPIs();
+      renderContent();
     }
-    function onSearchInput() {
-      updateSearchClearBtn();
-      if (state.mainTab === 'floorplan') {
-        updateFloorPlanHighlights();
-      } else {
-        renderContent();
-      }
-    }
-    function clearSearch() {
-      const inp = document.getElementById('searchInput');
-      inp.value = '';
-      updateSearchClearBtn();
-      inp.focus();
-      onSearchInput();
-    }
+
     function resetFilters() {
       state.mainTab = 'shops';
       state.floor = 'ALL';
       state.status = 'ALL';
       state.category = 'ALL';
       state.openNowOnly = false;
+      state.thePointOnly = false;
       document.getElementById('searchInput').value = '';
-      updateSearchClearBtn();
       document.getElementById('btnOpenNow').classList.remove('active');
-      syncMainTabUI();
+      document.getElementById('btnThePoint').classList.remove('active');
+      document.querySelectorAll('#mainTabGroup .pill').forEach((b, idx) => b.classList.toggle('active', idx === 0));
+      document.getElementById('filterBar').style.display = 'flex';
+      document.getElementById('categoryFilterRow').style.display = 'flex';
       renderKPIs();
       renderFilters();
       renderContent();
@@ -1920,21 +1650,12 @@
       showToast(`📋 已複製電話：${clean}`, 'ok');
     }
 
-    function renderPhoneHtml(phone, large = false) {
+    function renderPhoneHtml(phone) {
       const p = String(phone || '—').trim() || '—';
-      if (!/\d{4}/.test(p)) {
-        return `<span class="phone-none">📞 未提供電話</span>`;
+      if (/\d{4}/.test(p)) {
+        return `<button type="button" class="phone-chip" onclick="copyPhone('${escapeHtml(p)}')" title="點擊複製電話">📞 ${escapeHtml(p)}</button>`;
       }
-      const parts = p.split(/[;；/、\n]+/).map(x => x.trim()).filter(Boolean);
-      return `<div class="phone-row">${parts.map(num => {
-        const tel = num.replace(/[^\d+]/g, '');
-        return `
-          <button type="button" class="phone-chip ${large ? 'phone-chip-lg' : ''}" onclick="copyPhone('${escapeHtml(num)}')" title="點擊複製電話">
-            📞 ${escapeHtml(num)}
-          </button>
-          ${tel.length >= 8 ? `<a class="tel-link-btn" href="tel:${escapeHtml(tel)}" title="撥打 ${escapeHtml(num)}">📱</a>` : ''}
-        `;
-      }).join('')}</div>`;
+      return `<span>📞 ${escapeHtml(p)}</span>`;
     }
 
     function isShopOpenNow(s) {
@@ -1944,10 +1665,14 @@
       if (hrs.includes('24小時')) return true;
 
       const hkParts = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'Asia/Hong_Kong', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false,
+        timeZone: 'Asia/Hong_Kong',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
       }).formatToParts(new Date());
       const map = Object.fromEntries(hkParts.map(p => [p.type, p.value]));
-      const wk = map.weekday;
+      const wk = map.weekday; // Mon, Tue, Wed, Thu, Fri, Sat, Sun
       const nowMins = (Number(map.hour) % 24) * 60 + Number(map.minute);
 
       const lines = hrs.split(/\n+/).map(l => l.trim()).filter(Boolean);
@@ -1982,29 +1707,8 @@
       return false;
     }
 
-    function getOpenBadgeHtml(s) {
-      if (s.status === '空置') return `<span class="badge badge-空置">空置</span>`;
-      if (s.status === '即將開業') return `<span class="open-state-pill open-state-soon">🔵 即將開業</span>`;
-      if (s.status === '待確認') return `<span class="badge badge-待確認">待確認</span>`;
-      const openNow = isShopOpenNow(s);
-      if (s.status === '試業中') {
-        return openNow
-          ? `<span class="open-state-pill open-state-trial">🟡 試業 · 此刻營業</span>`
-          : `<span class="open-state-pill open-state-closed">🔴 試業 · 現已休息</span>`;
-      }
-      return openNow
-        ? `<span class="open-state-pill open-state-open">🟢 此刻營業中</span>`
-        : `<span class="open-state-pill open-state-closed">🔴 現已休息</span>`;
-    }
-
     function escapeHtml(s) {
       return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    }
-
-    function getShopSearchHay(s) {
-      const custom = NOTES[s.id] || {};
-      const dates = getShopDates(s);
-      return [s.floor, s.unit, s.name, s.phone, s.hours, s.note, s.category, s.status, s.updatedDate, dates.soft, dates.grand, custom.text || ''].join(' ').toLowerCase();
     }
 
     function getFilteredShops() {
@@ -2016,812 +1720,31 @@
         if (state.category === '__SHOPS__' && s.sourceType !== 'shops') return false;
         if (!['ALL', '__DINES__', '__SHOPS__'].includes(state.category) && s.category !== state.category) return false;
         if (state.openNowOnly && !isShopOpenNow(s)) return false;
-        if (q && !getShopSearchHay(s).includes(q)) return false;
+        if (state.thePointOnly && !getShopThePoint(s)) return false;
+        if (q) {
+          const custom = NOTES[s.id] || {};
+          const dates = getShopDates(s);
+          const hay = [s.floor, s.unit, s.name, s.phone, s.hours, s.note, s.category, s.updatedDate, dates.soft, dates.grand, getShopThePoint(s) ? '即賺分 the point 可賺積分 ipe' : '', custom.text || ''].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
         return true;
       });
     }
 
-    function getInitials(name) {
-      const s = String(name || '').trim();
-      if (!s || s === '—') return '空';
-      return s.slice(0, 2);
-    }
-
-    function truncateLabel(text, maxLen) {
-      const s = String(text || '').trim();
-      if (s.length <= maxLen) return s;
-      return s.slice(0, Math.max(1, maxLen - 1)) + '…';
-    }
-
-    /* ============================================================
-       INTERACTIVE FLOOR PLAN (Official SVG + Shop Names & Logos)
-       ============================================================ */
-    function normSvgUnitToken(raw) {
-      let s = String(raw || '').trim().toLowerCase();
-      s = s.replace(/^(?:l\d+|g\/f|\d+\/f|g)\s*[-–—]\s*/, '');
-      s = s.replace(/kiosk\s*no\.?/g, 'kiosk');
-      s = s.replace(/^osa\s*/g, '');
-      s = s.replace(/[\s,，、\-–—_&]+/g, '');
-      s = s.replace(/^g(?=\d)/, '');
-      return s;
-    }
-
-    function mapSvgIdToShops(floor, svgId, floorShops) {
-      // Explicit 1-to-many / many-to-1 / special mappings verified against official SVGs
-      const sid = String(svgId || '');
-      const byUnitNorm = new Map();
-      for (const s of floorShops) {
-        byUnitNorm.set(normSvgUnitToken(s.unit), s);
-      }
-      const findByUnits = (units) => {
-        const res = [];
-        for (const u of units) {
-          const hit = floorShops.find(s => normSvgUnitToken(s.unit) === normSvgUnitToken(u));
-          if (hit && !res.includes(hit)) res.push(hit);
-        }
-        return res;
-      };
-
-      const explicitMap = {
-        'G/F': {
-          'G-28': ['G28a', 'G28b'],
-          'G-09-10': ['G09', 'G10'],
-          'G-36': ['G36'],
-          'G-361': ['G36'],
-          'G-06_26a': ['G06 & G26a'],
-          'G-11_12': ['G11 & G12'],
-          'G-16_18': ['G16 & G18'],
-          'G-27_29': ['G27 & G29'],
-          'G-31_33': ['G31 & G33'],
-          'G-17': [], // Silent background container; G-17a and G-17b carry the actual shops
-        },
-        '1/F': {
-          'L1-116': ['Kiosk 116'],
-          'L1-121': ['Kiosk 121'],
-          'L1-128a': ['Kiosk 128A'],
-          'L1-129': ['Kiosk 129'],
-          'L1-125': [],
-          'L1-1251': [],
-          'L1-101': [],
-        },
-        '6/F': {
-          'L6-601': ['601 & 603'],
-          'L6-603': ['601 & 603'],
-          'L6-613': ['Kiosk 613'],
-        },
-        '7/F': {
-          'L7-701-706': ['701-706'],
-        },
-        '8/F': {
-          'L8-809': ['OSA 809'],
-          'L8-813a': ['813'],
-          'L8-813b': ['813'],
-        },
-        '9/F': {
-          'L9-918': ['Kiosk 918'],
-        },
-        '10/F': {
-          'L10-1001': ['1001 & 1002'],
-          'L10-1002': ['1001 & 1002'],
-          'L10-Kiosk1': ['Kiosk No.1'],
-          'L10-Kiosk2': ['Kiosk No.2'],
-          'L10-Kiosk3': ['Kiosk No.3'],
-          'L10-Kiosk4': [],
-        },
-      };
-
-      const flMap = explicitMap[floor] || {};
-      if (Object.prototype.hasOwnProperty.call(flMap, sid)) {
-        return findByUnits(flMap[sid]);
-      }
-
-      const normId = normSvgUnitToken(sid);
-      const exact = byUnitNorm.get(normId);
-      if (exact) return [exact];
-
-      // Check stripped leading zeros on G/F (e.g. G-01 -> 01 vs G01 -> 01)
-      const noZero = normId.replace(/^0+/, '');
-      for (const [k, s] of byUnitNorm.entries()) {
-        if (k.replace(/^0+/, '') === noZero && noZero.length > 0) return [s];
-      }
-      return [];
-    }
-
-    function getUnitFillStyle(shops, isHighlighted, isDimmed) {
-      // Always render soft architectural pastels on the crisp light map board so
-      // dark-mode UI never puts muddy dark polygons over the white floor plate or hides street labels.
-      if (isHighlighted) {
-        return { fill: '#fde047', stroke: '#ea580c', strokeWidth: 4.5, opacity: 1 };
-      }
-      if (!shops || !shops.length) {
-        return {
-          fill: '#ede9e3',
-          stroke: '#d6cfc5',
-          strokeWidth: 1.5,
-          opacity: isDimmed ? 0.35 : 0.78,
-        };
-      }
-      const primary = shops[0];
-      const anyOpenNow = shops.some(isShopOpenNow);
-      let fill, stroke, strokeWidth = 2.2;
-      if (primary.status === '空置') {
-        fill = '#e2e8f0';
-        stroke = '#94a3b8';
-        strokeWidth = 1.8;
-      } else if (primary.status === '即將開業') {
-        fill = '#dbeafe';
-        stroke = '#2563eb';
-      } else if (primary.status === '待確認') {
-        fill = '#ffe4e6';
-        stroke = '#e11d48';
-      } else if (primary.status === '試業中') {
-        fill = '#fef3c7';
-        stroke = '#d97706';
-      } else if (anyOpenNow) {
-        fill = '#ccfbf1';
-        stroke = '#0d9488';
-      } else {
-        // 營業中但現已休息
-        fill = '#e0f2fe';
-        stroke = '#0284c7';
-      }
-      return { fill, stroke, strokeWidth, opacity: isDimmed ? 0.25 : 1 };
-    }
-
-    function setMapFloor(fl, selectedShopIds = null) {
-      state.mapFloor = fl;
-      if (selectedShopIds) {
-        state.mapSelectedShopIds = selectedShopIds;
-      } else {
-        state.mapSelectedShopIds = [];
-        state.mapSelectedSvgId = null;
-      }
-      state.mapTransform = { x: 0, y: 0, k: 1 };
-      renderContent();
-    }
-
-    function setMapLabelMode(mode) {
-      state.mapLabelMode = mode;
-      renderFloorPlanOverlays();
-      document.querySelectorAll('[data-label-mode]').forEach(b => {
-        b.classList.toggle('active', b.dataset.labelMode === mode);
-      });
-    }
-
-    function locateShopOnMap(shopId) {
-      const shop = DATA.shops.find(s => s.id === shopId);
-      if (!shop) return;
-      state.mainTab = 'floorplan';
-      state.mapFloor = shop.floor;
-      state.mapSelectedShopIds = [shop.id];
-      state.mapSelectedSvgId = null;
-      state.mapTransform = { x: 0, y: 0, k: 1 };
-      syncMainTabUI();
-      renderContent();
-      setTimeout(() => {
-        focusShopOnCurrentMap(shop.id);
-        const stage = document.getElementById('fpStage');
-        if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 60);
-    }
-
-    function focusShopOnCurrentMap(shopId) {
-      const svgIds = fpRuntime.shopToSvgIds.get(shopId);
-      if (!svgIds || !svgIds.length) return;
-      const info = fpRuntime.pathLookup.get(svgIds[0]);
-      if (!info || !fpRuntime.baseViewBox) return;
-      state.mapSelectedSvgId = svgIds[0];
-      const vb = fpRuntime.baseViewBox;
-      const cx = info.bbox.x + info.bbox.width / 2;
-      const cy = info.bbox.y + info.bbox.height / 2;
-      const targetScale = Math.min(2.6, Math.max(1.55, Math.min(vb.w / Math.max(info.bbox.width * 3.8, 180), vb.h / Math.max(info.bbox.height * 3.8, 140))));
-      state.mapTransform = {
-        k: targetScale,
-        x: vb.x + vb.w / 2 - cx * targetScale,
-        y: vb.y + vb.h / 2 - cy * targetScale,
-      };
-      applyMapTransform();
-      updateFloorPlanHighlights();
-    }
-
-    function zoomMap(factor) {
-      if (!fpRuntime.baseViewBox) return;
-      const vb = fpRuntime.baseViewBox;
-      const prevK = state.mapTransform.k;
-      const nextK = Math.max(0.7, Math.min(5.5, prevK * factor));
-      const midX = vb.x + vb.w / 2;
-      const midY = vb.y + vb.h / 2;
-      const ratio = nextK / prevK;
-      state.mapTransform.x = midX - (midX - state.mapTransform.x) * ratio;
-      state.mapTransform.y = midY - (midY - state.mapTransform.y) * ratio;
-      state.mapTransform.k = nextK;
-      applyMapTransform();
-    }
-
-    function resetMapZoom() {
-      state.mapTransform = { x: 0, y: 0, k: 1 };
-      applyMapTransform();
-    }
-
-    function applyMapTransform() {
-      if (!fpRuntime.viewportG) return;
-      const { x, y, k } = state.mapTransform;
-      fpRuntime.viewportG.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${k.toFixed(3)})`);
-      const badge = document.getElementById('fpZoomBadge');
-      if (badge) badge.textContent = `${Math.round(k * 100)}%`;
-    }
-
-    function renderFloorPlanView(container) {
-      const floor = state.mapFloor || 'G/F';
-      const svgRaw = FLOORPLAN_SVGS[floor];
-      const floorShops = DATA.shops.filter(s => s.floor === floor);
-
-      const floorBtns = FLOORS_ORDER.map(fl => {
-        const cnt = DATA.shops.filter(s => s.floor === fl).length;
-        const tag = fl === '2/F' ? ' (無圖)' : '';
-        return `<button class="pill ${floor === fl ? 'active' : ''}" onclick="setMapFloor('${fl}')">${fl} <span style="opacity:0.7;">(${cnt}${tag})</span></button>`;
-      }).join('');
-
-      document.getElementById('resultMetaText').textContent = `平面圖：${floor} · ${floorShops.length} 個舖位`;
-
-      container.innerHTML = `
-        <div class="fp-shell">
-          <div class="fp-controls">
-            <div class="fp-controls-row">
-              <div class="pill-group" id="mapFloorButtons">${floorBtns}</div>
-              <a class="btn btn-light btn-sm" href="https://www.theangle.com.hk/tc/floors" target="_blank" rel="noopener">↗️ 官網原版平面圖</a>
-            </div>
-            ${svgRaw ? `
-              <div class="fp-controls-row">
-                <div class="pill-group">
-                  <button class="pill ${state.mapLabelMode === 'full' ? 'active' : ''}" data-label-mode="full" onclick="setMapLabelMode('full')">🖼️ Logo＋店名＋舖號</button>
-                  <button class="pill ${state.mapLabelMode === 'compact' ? 'active' : ''}" data-label-mode="compact" onclick="setMapLabelMode('compact')">🏷️ Logo＋舖號</button>
-                  <button class="pill ${state.mapLabelMode === 'code' ? 'active' : ''}" data-label-mode="code" onclick="setMapLabelMode('code')">🔢 純舖號</button>
-                </div>
-                <div style="display:flex;gap:6px;align-items:center;">
-                  <button class="btn btn-light btn-sm" onclick="zoomMap(1.3)" title="放大">＋ 放大</button>
-                  <button class="btn btn-light btn-sm" onclick="zoomMap(1/1.3)" title="縮小">－ 縮小</button>
-                  <button class="btn btn-light btn-sm" onclick="resetMapZoom()" title="重置視角">🎯 重置視角</button>
-                </div>
-              </div>
-              <div class="fp-legend-row">
-                <span><i class="fp-swatch" style="background:#ccfbf1;border-color:#0d9488;"></i> 此刻營業中</span>
-                <span><i class="fp-swatch" style="background:#e0f2fe;border-color:#0284c7;"></i> 營業中（現已休息）</span>
-                <span><i class="fp-swatch" style="background:#fef3c7;border-color:#d97706;"></i> 試業中</span>
-                <span><i class="fp-swatch" style="background:#dbeafe;border-color:#2563eb;"></i> 即將開業</span>
-                <span><i class="fp-swatch" style="background:#ffe4e6;border-color:#e11d48;"></i> 待確認</span>
-                <span><i class="fp-swatch" style="background:#e2e8f0;border-color:#94a3b8;"></i> 空置</span>
-                <span><i class="fp-swatch" style="background:#fde047;border-color:#ea580c;"></i> 搜尋／選定高亮</span>
-              </div>
-            ` : ''}
-          </div>
-
-          <div id="fpSearchHitsBar" class="fp-search-hits"></div>
-
-          ${svgRaw ? `
-            <div class="fp-stage" id="fpStage">
-              <div id="fpSvgMount" style="width:100%;height:100%;"></div>
-              <div class="fp-hint-badge">滾輪縮放 · 拖曳平移 · 點擊舖位睇電話及開放時間</div>
-              <div class="fp-zoom-badge" id="fpZoomBadge">100%</div>
-            </div>
-            <div id="fpExtraUnits" class="fp-extra-bar" style="display:none;"></div>
-            <div id="mapSelectedCard" class="fp-selected-wrap"></div>
-          ` : renderNoFloorPlanFallback(floor, floorShops)}
-        </div>
-      `;
-
-      updateMapSearchHitsBar();
-
-      if (!svgRaw) return;
-      mountFloorPlanSvg(floor, svgRaw, floorShops);
-      renderSelectedShopCard();
-    }
-
-    function renderNoFloorPlanFallback(floor, floorShops) {
-      return `
-        <div style="padding:18px 16px;">
-          <div style="padding:10px 14px;border-radius:10px;background:var(--amber-bg);border:1px solid rgba(245,158,11,0.35);color:var(--amber);font-size:13px;font-weight:700;margin-bottom:14px;">
-            ℹ️ The ANGLE 官方網站目前未提供 ${escapeHtml(floor)} 平面圖，以下直接列出本層商舖及顧客服務中心電話／開放時間。
-          </div>
-          <div class="fp-selected-grid">
-            ${floor === '2/F' ? `
-              <div class="fp-quick-card" style="border-color:rgba(20,184,166,0.45);">
-                <div class="fp-quick-logo"><div class="shop-logo-fallback" style="color:#0d9488;">CS</div></div>
-                <div style="flex:1;min-width:0;">
-                  <div class="shop-head-tags"><span class="unit-tag">L2</span><span class="open-state-pill open-state-open">官方服務</span></div>
-                  <div style="font-size:16px;font-weight:800;margin-bottom:6px;">顧客服務中心</div>
-                  ${renderPhoneHtml('3165 6500', true)}
-                  <div style="font-size:13px;margin-top:6px;">🕒 服務時間：<strong>10:00-22:00</strong></div>
-                </div>
-              </div>
-            ` : ''}
-            ${floorShops.map(s => buildQuickCardHtml(s)).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function mountFloorPlanSvg(floor, svgRaw, floorShops) {
-      const mount = document.getElementById('fpSvgMount');
-      if (!mount) return;
-      mount.innerHTML = svgRaw;
-      const svgEl = mount.querySelector('svg');
-      if (!svgEl) return;
-
-      svgEl.setAttribute('width', '100%');
-      svgEl.setAttribute('height', '100%');
-      svgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-      svgEl.style.overflow = 'visible';
-
-      const vbAttr = (svgEl.getAttribute('viewBox') || '0 0 1766 1077').split(/[\s,]+/).map(Number);
-      fpRuntime.baseViewBox = { x: vbAttr[0] || 0, y: vbAttr[1] || 0, w: vbAttr[2] || 1766, h: vbAttr[3] || 1077 };
-
-      // Wrap all existing SVG content in a pan/zoom viewport <g>
-      const viewportG = document.createElementNS(SVG_NS, 'g');
-      viewportG.setAttribute('id', 'cr-fp-viewport');
-      while (svgEl.firstChild) {
-        viewportG.appendChild(svgEl.firstChild);
-      }
-      svgEl.appendChild(viewportG);
-      fpRuntime.svgEl = svgEl;
-      fpRuntime.viewportG = viewportG;
-      fpRuntime.pathLookup = new Map();
-      fpRuntime.shopToSvgIds = new Map();
-
-      // Make decorative layers (icons, lift pins, base labels) click-through so shops underneath (e.g. G36) stay clickable
-      ['icons', 'shop_number', 'base', 'Road'].forEach(layerId => {
-        const layerEl = viewportG.querySelector(`#${layerId}`);
-        if (layerEl) layerEl.setAttribute('pointer-events', 'none');
-      });
-
-      // Match #map-shop paths to dashboard shops
-      const mapShopG = viewportG.querySelector('#map-shop');
-      const paths = mapShopG ? Array.from(mapShopG.querySelectorAll('[id]')) : [];
-      const mappedShopIds = new Set();
-
-      // Track largest path per shop (for many-to-1 deduplicated label overlay)
-      const shopBestPath = new Map(); // shopId -> { svgId, area }
-
-      for (const el of paths) {
-        const sid = el.getAttribute('id');
-        if (!sid) continue;
-        let bbox;
-        try { bbox = el.getBBox(); } catch { continue; }
-        const area = bbox.width * bbox.height;
-        const matchedShops = mapSvgIdToShops(floor, sid, floorShops);
-        el.classList.add('fp-unit-path');
-        el.style.cursor = matchedShops.length ? 'pointer' : 'default';
-
-        fpRuntime.pathLookup.set(sid, {
-          el,
-          svgId: sid,
-          shops: matchedShops,
-          bbox,
-          area,
-          overlayShops: [],
-        });
-
-        for (const s of matchedShops) {
-          mappedShopIds.add(s.id);
-          if (!fpRuntime.shopToSvgIds.has(s.id)) fpRuntime.shopToSvgIds.set(s.id, []);
-          fpRuntime.shopToSvgIds.get(s.id).push(sid);
-          const prev = shopBestPath.get(s.id);
-          if (!prev || area > prev.area) {
-            shopBestPath.set(s.id, { svgId: sid, area });
-          }
-        }
-
-        // Interaction listeners
-        if (matchedShops.length) {
-          el.addEventListener('click', (ev) => {
-            if (fpRuntime.dragMoved) return;
-            ev.stopPropagation();
-            state.mapSelectedSvgId = sid;
-            state.mapSelectedShopIds = matchedShops.map(s => s.id);
-            updateFloorPlanHighlights();
-            renderSelectedShopCard();
-          });
-          el.addEventListener('mouseenter', (ev) => showMapTooltip(ev, sid, matchedShops));
-          el.addEventListener('mousemove', (ev) => moveMapTooltip(ev));
-          el.addEventListener('mouseleave', hideMapTooltip);
-        }
-      }
-
-      // Assign each shop to overlay only on its largest matching polygon
-      for (const [shopId, best] of shopBestPath.entries()) {
-        const info = fpRuntime.pathLookup.get(best.svgId);
-        const shopObj = floorShops.find(s => s.id === shopId);
-        if (info && shopObj && !info.overlayShops.includes(shopObj)) {
-          info.overlayShops.push(shopObj);
-        }
-      }
-
-      // Re-append overlays above #icons so logos/names stay visible; keep icons click-through
-      const origIconsG = viewportG.querySelector('#icons');
-      if (origIconsG) origIconsG.style.opacity = '0.88';
-      const overlayG = document.createElementNS(SVG_NS, 'g');
-      overlayG.setAttribute('id', 'cr-shop-overlays');
-      overlayG.setAttribute('pointer-events', 'none');
-      viewportG.appendChild(overlayG);
-
-      // Extra same-floor shops not present in SVG
-      const extraShops = floorShops.filter(s => !mappedShopIds.has(s.id));
-      const extraBar = document.getElementById('fpExtraUnits');
-      if (extraBar) {
-        if (extraShops.length) {
-          extraBar.style.display = 'flex';
-          extraBar.innerHTML = `<strong style="color:var(--muted);">本層其他舖位／Kiosk（未繪於平面圖）：</strong>` +
-            extraShops.map(s => `
-              <button class="pill ${state.mapSelectedShopIds.includes(s.id) ? 'active' : ''}" onclick="selectExtraShop('${escapeHtml(s.id)}')">
-                ${escapeHtml(s.unit)} · ${escapeHtml(s.name)}
-              </button>
-            `).join('');
-        } else {
-          extraBar.style.display = 'none';
-        }
-      }
-
-      renderFloorPlanOverlays();
-      updateFloorPlanHighlights();
-      bindFloorPlanPanZoom();
-      applyMapTransform();
-    }
-
-    function selectExtraShop(shopId) {
-      state.mapSelectedSvgId = null;
-      state.mapSelectedShopIds = [shopId];
-      updateFloorPlanHighlights();
-      renderSelectedShopCard();
-    }
-
-    function renderFloorPlanOverlays() {
-      const vg = fpRuntime.viewportG;
-      if (!vg) return;
-      const overlayG = vg.querySelector('#cr-shop-overlays');
-      const origNumG = vg.querySelector('#shop_number');
-      if (!overlayG) return;
-
-      overlayG.innerHTML = '';
-      if (state.mapLabelMode === 'code') {
-        if (origNumG) origNumG.style.opacity = '1';
-        return;
-      }
-      if (origNumG) origNumG.style.opacity = '0';
-
-      const isCompact = state.mapLabelMode === 'compact';
-      const svgEl = fpRuntime.svgEl;
-      let defs = svgEl.querySelector('#cr-fp-defs');
-      if (!defs) {
-        defs = document.createElementNS(SVG_NS, 'defs');
-        defs.setAttribute('id', 'cr-fp-defs');
-        svgEl.insertBefore(defs, svgEl.firstChild);
-      }
-      defs.innerHTML = '';
-
-      let clipIdx = 0;
-      for (const info of fpRuntime.pathLookup.values()) {
-        const shops = info.overlayShops;
-        if (!shops.length) continue;
-        const { x, y, width: bw, height: bh } = info.bbox;
-        const cx = x + bw / 2;
-        const cy = y + bh / 2;
-
-        // Vacant single/dual unit: show subtle unit number only
-        const allVacant = shops.every(s => s.status === '空置');
-        if (allVacant) {
-          const txt = document.createElementNS(SVG_NS, 'text');
-          txt.setAttribute('x', cx);
-          txt.setAttribute('y', cy + 4);
-          txt.setAttribute('text-anchor', 'middle');
-          txt.setAttribute('font-size', Math.max(10, Math.min(14, Math.min(bw, bh) * 0.22)).toFixed(1));
-          txt.setAttribute('font-weight', '700');
-          txt.setAttribute('fill', '#475569');
-          txt.textContent = shops.map(s => s.unit).join(' / ');
-          overlayG.appendChild(txt);
-          continue;
-        }
-
-        const count = shops.length;
-        const minDim = Math.min(bw, bh);
-        const logoSize = count > 1
-          ? Math.max(20, Math.min(34, Math.min(bw / count * 0.62, bh * 0.42)))
-          : Math.max(22, Math.min(48, minDim * 0.44));
-        const spacing = count > 1 ? logoSize + 24 : 0;
-
-        shops.forEach((s, idx) => {
-          const sx = count > 1 ? cx + (idx - (count - 1) / 2) * spacing : cx;
-          const g = document.createElementNS(SVG_NS, 'g');
-          g.setAttribute('data-overlay-shop', s.id);
-
-          // Logo white rounded box
-          const half = logoSize / 2;
-          const logoY = isCompact ? cy - half - 4 : cy - half - 8;
-          const rect = document.createElementNS(SVG_NS, 'rect');
-          rect.setAttribute('x', sx - half);
-          rect.setAttribute('y', logoY);
-          rect.setAttribute('width', logoSize);
-          rect.setAttribute('height', logoSize);
-          rect.setAttribute('rx', Math.max(4, logoSize * 0.18).toFixed(1));
-          rect.setAttribute('fill', '#ffffff');
-          rect.setAttribute('stroke', 'rgba(15,23,42,0.28)');
-          rect.setAttribute('stroke-width', '1.4');
-          g.appendChild(rect);
-
-          if (s.logoUrl) {
-            const clipId = `cr-logo-clip-${clipIdx++}`;
-            const cp = document.createElementNS(SVG_NS, 'clipPath');
-            cp.setAttribute('id', clipId);
-            const cr = document.createElementNS(SVG_NS, 'rect');
-            cr.setAttribute('x', sx - half + 1.5);
-            cr.setAttribute('y', logoY + 1.5);
-            cr.setAttribute('width', Math.max(4, logoSize - 3));
-            cr.setAttribute('height', Math.max(4, logoSize - 3));
-            cr.setAttribute('rx', Math.max(3, logoSize * 0.14).toFixed(1));
-            cp.appendChild(cr);
-            defs.appendChild(cp);
-
-            const img = document.createElementNS(SVG_NS, 'image');
-            img.setAttribute('href', s.logoUrl);
-            img.setAttribute('x', sx - half + 2);
-            img.setAttribute('y', logoY + 2);
-            img.setAttribute('width', Math.max(4, logoSize - 4));
-            img.setAttribute('height', Math.max(4, logoSize - 4));
-            img.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-            img.setAttribute('clip-path', `url(#${clipId})`);
-            g.appendChild(img);
-          } else {
-            const ini = document.createElementNS(SVG_NS, 'text');
-            ini.setAttribute('x', sx);
-            ini.setAttribute('y', logoY + half + 4);
-            ini.setAttribute('text-anchor', 'middle');
-            ini.setAttribute('font-size', Math.max(9, logoSize * 0.34).toFixed(1));
-            ini.setAttribute('font-weight', '800');
-            ini.setAttribute('fill', '#334155');
-            ini.textContent = getInitials(s.name);
-            g.appendChild(ini);
-          }
-
-          // Pill label below logo
-          const shortUnit = String(s.unit || '').replace(/Kiosk\s*/i, 'K').replace(/\s*&\s*/g, '&');
-          const shortName = truncateLabel(String(s.name || '').replace(/（即將開業）/g, ''), count > 1 ? 6 : 9);
-          const lineText = isCompact ? shortUnit : `${shortUnit} ${shortName}`;
-          const fontSize = Math.max(8.5, Math.min(11.5, minDim * 0.13 + 3));
-          // Approximate text width for crisp SVG pill
-          let charUnits = 0;
-          for (const ch of lineText) charUnits += ch.charCodeAt(0) > 127 ? 1.02 : 0.6;
-          const pillW = Math.max(30, charUnits * fontSize + 10);
-          const pillH = fontSize + 6;
-          const pillY = logoY + logoSize + 2;
-
-          const pRect = document.createElementNS(SVG_NS, 'rect');
-          pRect.setAttribute('x', sx - pillW / 2);
-          pRect.setAttribute('y', pillY);
-          pRect.setAttribute('width', pillW);
-          pRect.setAttribute('height', pillH);
-          pRect.setAttribute('rx', pillH / 2);
-          pRect.setAttribute('fill', 'rgba(15,23,42,0.88)');
-          pRect.setAttribute('stroke', 'rgba(255,255,255,0.28)');
-          pRect.setAttribute('stroke-width', '0.8');
-          g.appendChild(pRect);
-
-          const pTxt = document.createElementNS(SVG_NS, 'text');
-          pTxt.setAttribute('x', sx);
-          pTxt.setAttribute('y', pillY + pillH * 0.73);
-          pTxt.setAttribute('text-anchor', 'middle');
-          pTxt.setAttribute('font-size', fontSize.toFixed(1));
-          pTxt.setAttribute('font-weight', '700');
-          pTxt.setAttribute('fill', '#ffffff');
-          pTxt.textContent = lineText;
-          g.appendChild(pTxt);
-
-          overlayG.appendChild(g);
-        });
-      }
-    }
-
-    function updateMapSearchHitsBar() {
-      const bar = document.getElementById('fpSearchHitsBar');
-      if (!bar) return;
-      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      if (!q && !state.openNowOnly) {
-        bar.classList.remove('show');
-        bar.innerHTML = '';
-        return;
-      }
-      const hits = DATA.shops.filter(s => {
-        if (state.openNowOnly && !isShopOpenNow(s)) return false;
-        if (q && !getShopSearchHay(s).includes(q)) return false;
-        return true;
-      });
-      if (!hits.length) {
-        bar.classList.add('show');
-        bar.innerHTML = `<span>🔍 找不到符合「${escapeHtml(q)}」的店舖</span>`;
-        return;
-      }
-      const counts = {};
-      hits.forEach(s => { counts[s.floor] = (counts[s.floor] || 0) + 1; });
-      bar.classList.add('show');
-      bar.innerHTML = `<span>🔍 符合條件共 ${hits.length} 間（點擊切換樓層）：</span>` +
-        FLOORS_ORDER.filter(f => counts[f]).map(f =>
-          `<button class="pill ${f === state.mapFloor ? 'active' : ''}" onclick="setMapFloor('${f}')">${f} (${counts[f]})</button>`
-        ).join('');
-    }
-
-    function updateFloorPlanHighlights() {
-      updateMapSearchHitsBar();
-      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const hasFilter = Boolean(q || state.openNowOnly);
-      const selectedIds = new Set(state.mapSelectedShopIds);
-
-      for (const info of fpRuntime.pathLookup.values()) {
-        const matchesFilter = hasFilter && info.shops.some(s => {
-          if (state.openNowOnly && !isShopOpenNow(s)) return false;
-          if (q && !getShopSearchHay(s).includes(q)) return false;
-          return true;
-        });
-        const isSelected = info.svgId === state.mapSelectedSvgId || info.shops.some(s => selectedIds.has(s.id));
-        const isHighlighted = isSelected || matchesFilter;
-        const isDimmed = hasFilter && !matchesFilter && !isSelected;
-
-        const st = getUnitFillStyle(info.shops, isHighlighted, isDimmed);
-        info.el.setAttribute('fill', st.fill);
-        info.el.setAttribute('stroke', st.stroke);
-        info.el.setAttribute('stroke-width', st.strokeWidth);
-        info.el.style.opacity = String(st.opacity);
-        info.el.classList.toggle('fp-unit-match', matchesFilter || isSelected);
-      }
-
-      if (fpRuntime.viewportG) {
-        fpRuntime.viewportG.querySelectorAll('[data-overlay-shop]').forEach(g => {
-          const sid = g.getAttribute('data-overlay-shop');
-          const shopObj = DATA.shops.find(s => s.id === sid);
-          if (!hasFilter || !shopObj) { g.style.opacity = '1'; return; }
-          const ok = (!state.openNowOnly || isShopOpenNow(shopObj)) && (!q || getShopSearchHay(shopObj).includes(q));
-          g.style.opacity = (ok || selectedIds.has(sid)) ? '1' : '0.22';
-        });
-      }
-    }
-
-    function bindFloorPlanPanZoom() {
-      const stage = document.getElementById('fpStage');
-      if (!stage) return;
-
-      const toSvgUnits = (dxPx, dyPx) => {
-        const rect = stage.getBoundingClientRect();
-        const vb = fpRuntime.baseViewBox;
-        if (!rect.width || !rect.height || !vb) return { dx: dxPx, dy: dyPx };
-        const scale = Math.min(rect.width / vb.w, rect.height / vb.h);
-        return { dx: dxPx / scale, dy: dyPx / scale };
-      };
-
-      stage.addEventListener('wheel', (ev) => {
-        ev.preventDefault();
-        const factor = ev.deltaY < 0 ? 1.18 : 1 / 1.18;
-        zoomMap(factor);
-      }, { passive: false });
-
-      stage.addEventListener('pointerdown', (ev) => {
-        if (ev.button !== 0 && ev.pointerType === 'mouse') return;
-        fpRuntime.dragging = true;
-        fpRuntime.dragMoved = false;
-        fpRuntime.dragStartX = ev.clientX;
-        fpRuntime.dragStartY = ev.clientY;
-        fpRuntime.originX = state.mapTransform.x;
-        fpRuntime.originY = state.mapTransform.y;
-        stage.classList.add('dragging');
-      });
-
-      window.addEventListener('pointermove', (ev) => {
-        if (!fpRuntime.dragging) return;
-        const dxPx = ev.clientX - fpRuntime.dragStartX;
-        const dyPx = ev.clientY - fpRuntime.dragStartY;
-        if (Math.hypot(dxPx, dyPx) > 4) fpRuntime.dragMoved = true;
-        const { dx, dy } = toSvgUnits(dxPx, dyPx);
-        state.mapTransform.x = fpRuntime.originX + dx;
-        state.mapTransform.y = fpRuntime.originY + dy;
-        applyMapTransform();
-      });
-
-      window.addEventListener('pointerup', () => {
-        if (!fpRuntime.dragging) return;
-        fpRuntime.dragging = false;
-        stage.classList.remove('dragging');
-        setTimeout(() => { fpRuntime.dragMoved = false; }, 30);
-      });
-    }
-
-    function showMapTooltip(ev, svgId, shops) {
-      const tip = document.getElementById('fpTooltip');
-      if (!tip || !shops.length) return;
-      tip.innerHTML = shops.map(s => `
-        <div style="margin-bottom:${shops.length > 1 ? '6px' : '0'};">
-          <div style="font-weight:800;font-size:13px;">${escapeHtml(s.unit)} · ${escapeHtml(s.name)}</div>
-          <div style="margin-top:2px;">${getOpenBadgeHtml(s)}</div>
-          <div style="margin-top:3px;color:#cbd5e1;">📞 ${escapeHtml(s.phone || '—')}</div>
-          <div style="color:#cbd5e1;white-space:pre-line;">🕒 ${escapeHtml(s.hours || '—')}</div>
-        </div>
-      `).join('<hr style="border:none;border-top:1px solid rgba(148,163,184,0.25);margin:5px 0;">');
-      tip.classList.add('show');
-      moveMapTooltip(ev);
-    }
-
-    function moveMapTooltip(ev) {
-      const tip = document.getElementById('fpTooltip');
-      if (!tip) return;
-      const x = Math.min(window.innerWidth - 310, ev.clientX + 14);
-      const y = Math.min(window.innerHeight - 160, ev.clientY + 14);
-      tip.style.left = Math.max(8, x) + 'px';
-      tip.style.top = Math.max(8, y) + 'px';
-    }
-
-    function hideMapTooltip() {
-      const tip = document.getElementById('fpTooltip');
-      if (tip) tip.classList.remove('show');
-    }
-
-    function buildQuickCardHtml(s) {
-      const custom = NOTES[s.id] || {};
-      const imgUrl = s.logoUrl || s.thumbnailUrl;
-      return `
-        <div class="fp-quick-card">
-          <div class="fp-quick-logo">
-            ${imgUrl
-              ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(s.name)}" loading="lazy" />`
-              : `<div class="shop-logo-fallback">${escapeHtml(getInitials(s.name))}</div>`
-            }
-          </div>
-          <div style="flex:1;min-width:0;">
-            <div class="shop-head-tags">
-              <span class="unit-tag">${escapeHtml(s.floor)} · ${escapeHtml(s.unit)}</span>
-              ${getOpenBadgeHtml(s)}
-              <span style="font-size:11px;color:var(--muted);">🏷️ ${escapeHtml(s.category || '—')}</span>
-            </div>
-            <div style="font-size:17px;font-weight:800;margin:2px 0 7px;">${escapeHtml(s.name)}</div>
-            ${renderPhoneHtml(s.phone, true)}
-            <div style="margin-top:7px;font-size:13px;font-weight:600;white-space:pre-line;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 10px;">
-              🕒 ${escapeHtml(s.hours || '—')}
-            </div>
-            ${s.note ? `<div class="shop-note-box" style="margin-top:6px;">📋 ${escapeHtml(s.note)}</div>` : ''}
-            ${custom.text ? `<div class="shop-note-box shop-custom-note" style="margin-top:6px;">✍️ ${escapeHtml(custom.text)}</div>` : ''}
-            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <button class="btn btn-light btn-sm" onclick="openShopModal('${escapeHtml(s.id)}')">✍️ 手寫 / 編輯備註</button>
-              <span style="font-size:11px;color:var(--muted);">更新：${escapeHtml(s.updatedDate || '—')}</span>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderSelectedShopCard() {
-      const box = document.getElementById('mapSelectedCard');
-      if (!box) return;
-      const selected = state.mapSelectedShopIds
-        .map(id => DATA.shops.find(s => s.id === id))
-        .filter(Boolean);
-
-      if (!selected.length) {
-        box.innerHTML = `
-          <div style="font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;">
-            <span>👆 點擊上方平面圖任意舖位，即可在此即時查看<strong>大字體電話（一撳複製）</strong>與<strong>完整開放時間</strong>。</span>
-          </div>
-        `;
-        return;
-      }
-      box.innerHTML = `<div class="fp-selected-grid">${selected.map(buildQuickCardHtml).join('')}</div>`;
-    }
-
-    /* ============================================================
-       PRINT TABLES
-       ============================================================ */
     function renderPrintDiffTable(diffs) {
       const el = document.getElementById('printTableSection');
       if (!el) return;
       document.getElementById('printMetaLine').textContent =
         `列印時間：${new Date().toLocaleString('zh-HK')} ｜ 數據基準：${DATA.generatedAt} ｜ 今次更新對照（共 ${diffs.length} 項）`;
-      if (!diffs.length) { el.innerHTML = '<p>今次同步未有變動紀錄。</p>'; return; }
+      if (!diffs.length) {
+        el.innerHTML = '<p>今次同步未有變動紀錄。</p>';
+        return;
+      }
       el.innerHTML = `
         <table class="print-excel-table">
-          <thead><tr><th>樓層</th><th>舖號</th><th>商戶名稱</th><th>更新項目摘要</th><th>更新前</th><th>更新後</th><th>日期</th></tr></thead>
+          <thead>
+            <tr><th>樓層</th><th>舖號</th><th>商戶名稱</th><th>更新項目摘要</th><th>更新前</th><th>更新後</th><th>日期</th></tr>
+          </thead>
           <tbody>
             ${diffs.map(d => `
               <tr>
@@ -2842,22 +1765,31 @@
     function renderPrintShopTable(list) {
       const el = document.getElementById('printTableSection');
       if (!el) return;
-      if (!list.length) { el.innerHTML = '<p>找不到符合條件的店舖。</p>'; return; }
+      if (!list.length) {
+        el.innerHTML = '<p>找不到符合條件的店舖。</p>';
+        return;
+      }
       el.innerHTML = `
         <table class="print-excel-table">
           <thead>
-            <tr><th>樓層</th><th>舖號</th><th>營業狀態</th><th>分類</th><th>商戶名稱</th><th>電話</th><th>營業時間</th><th>試業日期</th><th>正式開業日期</th><th>備註</th><th>更新日期</th></tr>
+            <tr>
+              <th>樓層</th><th>舖號</th><th>營業狀態</th><th>即賺分</th><th>分類</th><th>商戶名稱</th><th>電話</th><th>營業時間</th><th>試業日期</th><th>正式開業日期</th><th>備註</th><th>更新日期</th>
+            </tr>
           </thead>
           <tbody>
             ${list.map(s => {
               const custom = NOTES[s.id] || {};
               const dates = getShopDates(s);
-              const combinedNotes = [s.note || '', custom.text ? `現場備註：${custom.text}` : ''].filter(Boolean).join('\n');
+              const combinedNotes = [
+                s.note || '',
+                custom.text ? `現場備註：${custom.text}` : ''
+              ].filter(Boolean).join('\n');
               return `
                 <tr>
                   <td><strong>${escapeHtml(s.floor)}</strong></td>
                   <td style="white-space:nowrap;">${escapeHtml(s.unit)}</td>
                   <td style="white-space:nowrap;">${escapeHtml(s.status)}</td>
+                  <td style="white-space:nowrap;">${getShopThePoint(s) ? '✓ 即賺分' : '—'}</td>
                   <td>${escapeHtml(s.category)}</td>
                   <td><strong>${escapeHtml(s.name)}</strong></td>
                   <td style="white-space:nowrap;">${escapeHtml(s.phone)}</td>
@@ -2877,28 +1809,21 @@
       `;
     }
 
-    /* ============================================================
-       MAIN CONTENT RENDER (Shops Cards / Table / Floor Plan / Diffs)
-       ============================================================ */
     function renderContent() {
       const container = document.getElementById('mainContent');
-      syncMainTabUI();
-
-      if (state.mainTab === 'floorplan') {
-        renderPrintShopTable(DATA.shops);
-        renderFloorPlanView(container);
-        return;
-      }
-
       if (state.mainTab === 'diffs') {
         const diffs = DATA.diffs || [];
         renderPrintDiffTable(diffs);
-        document.getElementById('resultMetaText').textContent = `共 ${diffs.length} 項更新紀錄`;
-        if (!diffs.length) { container.innerHTML = `<div class="panel">今次同步未有變動紀錄。</div>`; return; }
+        if (!diffs.length) {
+          container.innerHTML = `<div class="panel">今次同步未有變動紀錄。</div>`;
+          return;
+        }
         container.innerHTML = `
           <div class="table-wrap">
             <table>
-              <thead><tr><th>樓層</th><th>舖號</th><th>商戶名稱</th><th>更新項目摘要</th><th>更新前</th><th>更新後</th><th>日期</th></tr></thead>
+              <thead>
+                <tr><th>樓層</th><th>舖號</th><th>商戶名稱</th><th>更新項目摘要</th><th>更新前</th><th>更新後</th><th>日期</th></tr>
+              </thead>
               <tbody>
                 ${diffs.map(d => `
                   <tr>
@@ -2907,7 +1832,7 @@
                     <td><strong>${escapeHtml(d.name)}</strong></td>
                     <td>${escapeHtml(d.summary)}</td>
                     <td style="color:#6b7280;">${escapeHtml(d.before)}</td>
-                    <td style="color:#10b981;">${escapeHtml(d.after)}</td>
+                    <td style="color:#065f46;">${escapeHtml(d.after)}</td>
                     <td style="white-space:nowrap;">${escapeHtml(d.date)}</td>
                   </tr>
                 `).join('')}
@@ -2919,22 +1844,20 @@
       }
 
       const list = getFilteredShops();
-      const openNowInList = list.filter(isShopOpenNow).length;
-      document.getElementById('resultMetaText').textContent = `找到 ${list.length} 間 · ${openNowInList} 間此刻營業中`;
-
       const catLabel = state.category === 'ALL' ? '全部分類' : (state.category === '__DINES__' ? '餐飲美饌' : (state.category === '__SHOPS__' ? '零售商店' : state.category));
       const filterDesc = [
         state.floor === 'ALL' ? '全部樓層' : state.floor,
         state.status === 'ALL' ? '全部狀態' : state.status,
         catLabel,
         ...(state.openNowOnly ? ['此刻營業中'] : []),
+        ...(state.thePointOnly ? ['The Point 即賺分商戶'] : []),
       ].join(' · ');
       document.getElementById('printMetaLine').textContent =
         `列印時間：${new Date().toLocaleString('zh-HK')} ｜ 數據基準：${DATA.generatedAt} ｜ 篩選：${filterDesc}（共 ${list.length} 間）`;
       renderPrintShopTable(list);
 
       if (!list.length) {
-        container.innerHTML = `<div class="panel" style="padding:26px;text-align:center;">找不到符合條件的店舖，試吓清除關鍵字或按「重置」。</div>`;
+        container.innerHTML = `<div class="panel">找不到符合條件的店舖。</div>`;
         return;
       }
 
@@ -2944,7 +1867,7 @@
             <table>
               <thead>
                 <tr>
-                  <th>Logo</th><th>樓層</th><th>舖號</th><th>此刻狀態</th><th>商戶名稱</th><th>電話（點擊複製）</th><th>營業時間</th><th>試業／開業</th><th>備註／手寫紀錄</th><th class="no-print">操作</th>
+                  <th>Logo</th><th>樓層</th><th>舖號</th><th>狀態</th><th>即賺分</th><th>商戶名稱</th><th>電話</th><th>營業時間</th><th>試業日期</th><th>正式開業日期</th><th>備註／手寫紀錄</th><th>更新</th><th class="no-print">操作</th>
                 </tr>
               </thead>
               <tbody>
@@ -2954,27 +1877,23 @@
                   const imgUrl = s.logoUrl || s.thumbnailUrl;
                   return `
                     <tr>
-                      <td>${imgUrl ? `<img class="td-logo" src="${escapeHtml(imgUrl)}" alt="" loading="lazy" />` : `<div class="td-logo" style="display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#64748b;">${escapeHtml(getInitials(s.name))}</div>`}</td>
+                      <td>${imgUrl ? `<img class="td-logo" src="${escapeHtml(imgUrl)}" alt="" loading="lazy" />` : '—'}</td>
                       <td><strong>${escapeHtml(s.floor)}</strong></td>
-                      <td style="white-space:nowrap;">${escapeHtml(s.unit)}</td>
-                      <td>${getOpenBadgeHtml(s)}</td>
-                      <td><strong>${escapeHtml(s.name)}</strong><div style="font-size:10.5px;color:var(--muted);">${escapeHtml(s.category)}</div></td>
+                      <td>${escapeHtml(s.unit)}</td>
+                      <td><span class="badge badge-${escapeHtml(s.status)}">${escapeHtml(s.status)}</span></td>
+                      <td style="white-space:nowrap;">${getShopThePoint(s) ? '<span class="badge badge-thepoint">🅿️ 即賺分</span>' : '—'}</td>
+                      <td><strong>${escapeHtml(s.name)}</strong><div style="font-size:11px;color:var(--muted);">${escapeHtml(s.category)}</div></td>
                       <td style="white-space:nowrap;">${renderPhoneHtml(s.phone)}</td>
-                      <td style="white-space:pre-line;min-width:145px;font-weight:600;">${escapeHtml(s.hours)}</td>
-                      <td style="white-space:nowrap;font-size:11px;">
-                        ${dates.soft ? `試：${escapeHtml(dates.soft)}<br>` : ''}${dates.grand ? `開：${escapeHtml(dates.grand)}` : (!dates.soft ? '—' : '')}
-                      </td>
-                      <td style="max-width:220px;">
+                      <td style="white-space:pre-line;min-width:140px;">${escapeHtml(s.hours)}</td>
+                      <td style="white-space:nowrap;">${escapeHtml(dates.soft || '—')}</td>
+                      <td style="white-space:nowrap;">${escapeHtml(dates.grand || '—')}</td>
+                      <td style="max-width:240px;">
                         ${s.note ? `<div style="font-size:11px;color:var(--muted);">${escapeHtml(s.note)}</div>` : ''}
-                        ${custom.text ? `<div style="font-size:11px;color:var(--amber);margin-top:2px;">✍️ ${escapeHtml(custom.text)}</div>` : ''}
+                        ${custom.text ? `<div style="font-size:11.5px;color:var(--amber);margin-top:3px;">✍️ ${escapeHtml(custom.text)}</div>` : ''}
                         ${custom.sketch ? `<img class="shop-sketch-preview" src="${custom.sketch}" alt="手寫" />` : ''}
                       </td>
-                      <td class="no-print" style="white-space:nowrap;">
-                        <div style="display:flex;gap:4px;">
-                          <button class="btn btn-accent btn-sm" onclick="locateShopOnMap('${escapeHtml(s.id)}')" title="於平面圖定位">🗺️</button>
-                          <button class="btn btn-light btn-sm" onclick="openShopModal('${escapeHtml(s.id)}')">✍️ 備註</button>
-                        </div>
-                      </td>
+                      <td style="white-space:nowrap;">${escapeHtml(s.updatedDate)}</td>
+                      <td class="no-print"><button class="btn btn-light" style="padding:4px 8px;font-size:11px;" onclick="openShopModal('${escapeHtml(s.id)}')">✍️ 備註</button></td>
                     </tr>
                   `;
                 }).join('')}
@@ -2988,33 +1907,25 @@
       container.innerHTML = `<div class="cards-grid">${list.map(s => {
         const custom = NOTES[s.id] || {};
         const dates = getShopDates(s);
-        const logo = s.logoUrl || s.thumbnailUrl;
+        const thumb = s.thumbnailUrl || s.logoUrl;
+        const logo = s.logoUrl;
         return `
           <article class="shop-card">
-            <div class="shop-card-head">
-              <div class="shop-logo-box">
-                ${logo
-                  ? `<img src="${escapeHtml(logo)}" alt="${escapeHtml(s.name)}" loading="lazy" />`
-                  : `<div class="shop-logo-fallback">${escapeHtml(getInitials(s.name))}</div>`
-                }
-              </div>
-              <div class="shop-head-info">
-                <div class="shop-head-tags">
-                  <span class="unit-tag">${escapeHtml(s.floor)} · ${escapeHtml(s.unit)}</span>
-                  <span class="badge badge-${escapeHtml(s.status)}">${escapeHtml(s.status)}</span>
-                </div>
-                <h3 class="shop-name">${escapeHtml(s.name)}</h3>
-                <div class="shop-cat-line">🏷️ ${escapeHtml(s.category || '—')}</div>
-              </div>
+            <div class="shop-media">
+              ${thumb
+                ? `<img class="thumb" src="${escapeHtml(thumb)}" alt="${escapeHtml(s.name)}" loading="lazy" />`
+                : `<div style="font-size:13px;font-weight:700;color:#94a3b8;">${escapeHtml(s.floor)} · ${escapeHtml(s.unit)}</div>`
+              }
+              ${logo && logo !== thumb ? `<img class="shop-logo-float" src="${escapeHtml(logo)}" alt="" loading="lazy" />` : ''}
+              <span class="shop-unit-tag">${escapeHtml(s.floor)} · ${escapeHtml(s.unit)}</span>
+              <span class="badge badge-${escapeHtml(s.status)} shop-status-float">${escapeHtml(s.status)}</span>
             </div>
             <div class="shop-body">
-              ${renderPhoneHtml(s.phone)}
-              <div class="shop-hours-box">
-                <div class="shop-hours-top">
-                  <span>🕒 開放時間</span>
-                  ${getOpenBadgeHtml(s)}
-                </div>
-                <div class="shop-hours-text">${escapeHtml(s.hours || '—')}</div>
+              <h3 class="shop-name">${escapeHtml(s.name)}</h3>
+              <div class="shop-meta">
+                <span>🏷️ ${escapeHtml(s.category)}</span>
+                ${renderPhoneHtml(s.phone)}
+                ${getShopThePoint(s) ? '<span class="badge badge-thepoint">🅿️ 即賺分</span>' : ''}
               </div>
               ${(dates.soft || dates.grand) ? `
                 <div class="shop-dates">
@@ -3022,6 +1933,7 @@
                   <span>🎉 正式開業：<strong>${escapeHtml(dates.grand || '—')}</strong></span>
                 </div>
               ` : ''}
+              <div class="shop-hours">${escapeHtml(s.hours)}</div>
               ${s.note ? `<div class="shop-note-box">📋 ${escapeHtml(s.note)}</div>` : ''}
               ${(custom.text || custom.sketch) ? `
                 <div class="shop-note-box shop-custom-note">
@@ -3032,19 +1944,14 @@
             </div>
             <div class="shop-footer">
               <span>更新：${escapeHtml(s.updatedDate || '—')}</span>
-              <div class="shop-footer-btns no-print">
-                <button class="btn btn-accent btn-sm" onclick="locateShopOnMap('${escapeHtml(s.id)}')">🗺️ 平面圖定位</button>
-                <button class="btn btn-light btn-sm" onclick="openShopModal('${escapeHtml(s.id)}')">✍️ 備註</button>
-              </div>
+              <button class="btn btn-light no-print" style="padding:4px 10px;font-size:11.5px;" onclick="openShopModal('${escapeHtml(s.id)}')">✍️ 手寫 / 備註</button>
             </div>
           </article>
         `;
       }).join('')}</div>`;
     }
 
-    /* ============================================================
-       MODAL & HANDWRITING CANVAS
-       ============================================================ */
+    /* Modal & Handwriting Canvas */
     const canvas = document.getElementById('sketchCanvas');
     const ctx = canvas.getContext('2d');
 
@@ -3092,10 +1999,12 @@
       document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     }
+
     function clearCanvas() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       state.canvasDirty = true;
     }
+
     function isCanvasBlank() {
       const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
       for (let i = 3; i < data.length; i += 4) {
@@ -3103,6 +2012,7 @@
       }
       return true;
     }
+
     function getShopDates(s) {
       const custom = NOTES[s.id] || {};
       return {
@@ -3120,13 +2030,17 @@
       document.getElementById('modalTextInput').value = cur.text || '';
 
       const datesSection = document.getElementById('modalDatesSection');
+      const tpSection = document.getElementById('modalThePointSection');
       if (key === '__GLOBAL__' || !shopObj) {
         datesSection.style.display = 'none';
+        tpSection.style.display = 'none';
       } else {
         datesSection.style.display = 'grid';
+        tpSection.style.display = 'block';
         const dates = getShopDates(shopObj);
         document.getElementById('modalSoftOpenInput').value = dates.soft;
         document.getElementById('modalGrandOpenInput').value = dates.grand;
+        document.getElementById('modalThePointInput').checked = getShopThePoint(shopObj);
       }
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -3143,9 +2057,11 @@
       if (!shop) return;
       openModalForKey(id, `✍️ ${shop.name}`, `${shop.floor} · ${shop.unit} ｜ ${shop.status}`, shop);
     }
+
     function openGlobalMemo() {
       openModalForKey('__GLOBAL__', '✍️ 巡查手寫備註 / 現場總結', '顯示於儀表板頂部及列印報告', null);
     }
+
     function closeModal() {
       document.getElementById('noteModal').classList.remove('open');
       state.modalKey = null;
@@ -3159,20 +2075,26 @@
       const isGlobal = state.modalKey === '__GLOBAL__';
       const softOpenDate = isGlobal ? '' : document.getElementById('modalSoftOpenInput').value.trim();
       const grandOpenDate = isGlobal ? '' : document.getElementById('modalGrandOpenInput').value.trim();
+      const isThePoint = isGlobal ? false : document.getElementById('modalThePointInput').checked;
 
       const shop = isGlobal ? null : DATA.shops.find(s => s.id === state.modalKey);
       const datesDiffer = shop && (softOpenDate !== (shop.softOpenDate || '') || grandOpenDate !== (shop.grandOpenDate || ''));
+      const tpDiffer = shop && (isThePoint !== Boolean(shop.isThePoint));
 
-      if (!text && !sketch && !datesDiffer) {
+      if (!text && !sketch && !datesDiffer && !tpDiffer) {
         delete NOTES[state.modalKey];
       } else {
         const entry = { text, sketch, updatedAt: new Date().toISOString() };
-        if (!isGlobal) { entry.softOpenDate = softOpenDate; entry.grandOpenDate = grandOpenDate; }
+        if (!isGlobal) {
+          entry.softOpenDate = softOpenDate;
+          entry.grandOpenDate = grandOpenDate;
+          entry.isThePoint = isThePoint;
+        }
         NOTES[state.modalKey] = entry;
       }
       localStorage.setItem('the_angle_notes_v1', JSON.stringify(NOTES));
 
-      if (isLocalServer && location.protocol.startsWith('http')) {
+      if (location.protocol.startsWith('http')) {
         try {
           await fetch('/api/notes', {
             method: 'POST',
@@ -3183,9 +2105,7 @@
       }
 
       closeModal();
-      renderGlobalMemo();
-      if (state.mainTab === 'floorplan') renderSelectedShopCard();
-      else renderContent();
+      renderAll();
       showToast('💾 已儲存備註及手寫紀錄。', 'ok');
     }
 
@@ -3206,7 +2126,7 @@
         const imported = JSON.parse(await file.text());
         NOTES = { ...NOTES, ...imported };
         localStorage.setItem('the_angle_notes_v1', JSON.stringify(NOTES));
-        if (isLocalServer && location.protocol.startsWith('http')) {
+        if (location.protocol.startsWith('http')) {
           await fetch('/api/notes', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -3227,29 +2147,7 @@
       const isLight = document.body.classList.toggle('light-theme');
       document.getElementById('btnTheme').textContent = isLight ? '🌙 深色' : '☀️ 淺色';
       localStorage.setItem('the_angle_theme', isLight ? 'light' : 'dark');
-      if (state.mainTab === 'floorplan') {
-        renderFloorPlanOverlays();
-        updateFloorPlanHighlights();
-      }
     }
-
-    // Keyboard shortcuts: '/' focuses search, 'Esc' clears search or closes modal
-    document.addEventListener('keydown', (ev) => {
-      const modalOpen = document.getElementById('noteModal').classList.contains('open');
-      if (ev.key === 'Escape') {
-        if (modalOpen) { closeModal(); return; }
-        const inp = document.getElementById('searchInput');
-        if (inp && inp.value) { clearSearch(); }
-        return;
-      }
-      if (ev.key === '/' && !modalOpen) {
-        const tag = (ev.target && ev.target.tagName) || '';
-        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
-        ev.preventDefault();
-        const inp = document.getElementById('searchInput');
-        if (inp) { inp.focus(); inp.select(); }
-      }
-    });
 
     if (localStorage.getItem('the_angle_theme') === 'light') {
       document.body.classList.add('light-theme');
