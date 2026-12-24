@@ -1236,6 +1236,27 @@
       DATA.floorBreakdown = floorsOrder.filter(f => byFloor[f]).map(f => ({ floor: f, ...byFloor[f] }));
     }
 
+    function hoursSemanticKeyJS(text) {
+      let s = String(text || '').trim().toLowerCase().replace(/\s*[-–—]\s*/g, '-').replace(/\s+/g, ' ');
+      const map = [
+        ['星期一至五', 'mon-fri'],
+        ['星期一至六', 'mon-sat'],
+        ['星期一至日', 'mon-sun'],
+        ['星期六至日', 'sat-sun'],
+        ['星期六', 'sat'],
+        ['星期日', 'sun'],
+        ['及公眾假期', ',ph'],
+        ['及公衆假期', ',ph'],
+        ['公眾假期', 'ph'],
+        ['公衆假期', 'ph'],
+        ['：', ':'],
+        ['（', '('],
+        ['）', ')'],
+      ];
+      for (const [a, b] of map) s = s.split(a).join(b);
+      return s.replace(/[\s:,，/、]+/g, '');
+    }
+
     async function autoSyncOfficialOnLoad() {
       const badge = document.getElementById('liveSyncBadge');
       try {
@@ -1276,9 +1297,14 @@
             const hasRealPhone = !['', '—', '-', 'N/A', 'TBC'].includes(phone);
             const phoneChanged = hasRealPhone && normPhoneOld !== normPhoneNew;
             const statusChanged = existing.status !== '試業中' && existing.status !== apiStatus;
-            if (phoneChanged || statusChanged) {
+            const hasRealHours = Boolean(hours && hours !== '—');
+            const oldSem = hoursSemanticKeyJS(existing.hours);
+            const newSem = hoursSemanticKeyJS(hours);
+            const hoursChanged = hasRealHours && newSem !== oldSem && !oldSem.includes(newSem);
+            if (phoneChanged || statusChanged || hoursChanged) {
               if (phoneChanged) existing.phone = phone;
               if (statusChanged) existing.status = apiStatus;
+              if (hoursChanged) existing.hours = hours;
               existing.updatedDate = todayStr;
               liveChanges++;
             }
